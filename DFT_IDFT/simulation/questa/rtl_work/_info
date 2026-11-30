@@ -15,6 +15,8 @@ R0
 R1
 R0
 R1
+R0
+R1
 !s12c _opt
 R1
 !s11f vlog 2025.2 2025.05, May 31 2025
@@ -45,22 +47,71 @@ R2
 T_opt1
 !i145 1
 !i144 0
-!s110 1795539555
-V[;`36>j4_UbM3EEN7dOjf1
-04 14 4 work tb_butterflyW1 fast 0
-=1-6432a8188bca-6b05c262-da-318c
+!s110 1796081060
+V>R@9:c2EdUnL?kb5[nNO80
+04 6 4 work tb_top fast 0
+=1-6432a8188bca-6b0e05a3-308-1eb0
 R1
 R3
 R4
-!s124 OEM10U3 
+!s124 OEM10U39 
 R5
 R6
 R7
 n@_opt1
 R8
+vbfly_c
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/bfly_c.v
+Z9 !s110 1796081056
+!i10b 1
+!s100 TJmAQjbFb]5d@97`m6dIN2
+IUgWO>lQ?n3@Haz`nm?aX20
+R2
+Z10 w1796069527
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/bfly_c.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/bfly_c.v
+!i122 11
+L0 7 47
+Z11 VDg1SIo80bB@j0V0VzS_@n1
+Z12 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z13 !s108 1796081056.000000
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/bfly_c.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/bfly_c.v|
+!i113 0
+Z14 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z15 !s92 -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z16 tCvgOpt 0 defaultOptions 1085333592
+vbutterflyW0
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW0.v
+Z17 !s110 1796081057
+!i10b 1
+!s100 4cgY7IlM@SHVM57Jj^YJc3
+I[ZF`nE@_lKid87^in4D;11
+R2
+w1795537969
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW0.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW0.v
+!i122 15
+L0 22 14
+R11
+R12
+r1
+!s85 0
+31
+Z18 !s108 1796081057.000000
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW0.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW0.v|
+!i113 0
+R14
+R15
+R16
+nbutterfly@w0
 vbutterflyW1
 2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW1.v
-Z9 !s110 1795539553
+Z19 !s110 1796081058
 !i10b 1
 !s100 kP]M2lVBC0E_[PJlBDb:30
 IWDK1<3oO7[ld^_<Z8l?BA3
@@ -68,24 +119,98 @@ R2
 w1795538922
 8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW1.v
 FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW1.v
-!i122 1
-L0 24 20
-Z10 VDg1SIo80bB@j0V0VzS_@n1
-Z11 OL;L;2025.2;82
+!i122 17
+Z20 L0 24 20
+R11
+R12
 r1
 !s85 0
 31
-Z12 !s108 1795539553.000000
+Z21 !s108 1796081058.000000
 !s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW1.v|
 !s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW1.v|
 !i113 0
-Z13 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-Z14 !s92 -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-Z15 tCvgOpt 0 defaultOptions 1085333592
+R14
+R15
+R16
 nbutterfly@w1
+vbutterflyW2
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW2.v
+R17
+!i10b 1
+!s100 PfkHRD`<_;<01`hM`k11J2
+I]Q9HOZQmV_l?j4ANkNj_E1
+R2
+w1795467904
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW2.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW2.v
+!i122 14
+L0 18 14
+R11
+R12
+r1
+!s85 0
+31
+R18
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW2.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW2.v|
+!i113 0
+R14
+R15
+R16
+nbutterfly@w2
+vbutterflyW3
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW3.v
+R19
+!i10b 1
+!s100 OAhWA3NfaS70@VDEc6l@V0
+IiQ_?VU89M`@G^3cSIG?W90
+R2
+w1795538581
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW3.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW3.v
+!i122 16
+R20
+R11
+R12
+r1
+!s85 0
+31
+R21
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW3.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW3.v|
+!i113 0
+R14
+R15
+R16
+nbutterfly@w3
+vcmd_parser
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmd_parser.v
+R9
+!i10b 1
+!s100 il?h9:JHi9>9RBTHf:36n3
+I?1VZCebL6F@f02CYk^W@c1
+R2
+R10
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmd_parser.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmd_parser.v
+!i122 10
+L0 29 100
+R11
+R12
+r1
+!s85 0
+31
+R13
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmd_parser.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmd_parser.v|
+!i113 0
+R14
+R15
+R16
 vcmulW1
 2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW1.v
-!s110 1795539552
+R17
 !i10b 1
 !s100 nHI?@aeacD3M1cOa<WCFf1
 I6UeY]S1?@Gh5cidWKPW1i2
@@ -93,43 +218,331 @@ R2
 w1795464697
 8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW1.v
 FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW1.v
-!i122 0
+!i122 12
 L0 25 37
-R10
 R11
+R12
 r1
 !s85 0
 31
-!s108 1795539552.000000
+R18
 !s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW1.v|
 !s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW1.v|
 !i113 0
-R13
 R14
 R15
+R16
 ncmul@w1
-vtb_butterflyW1
-2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_butterflyW1.v
-R9
+vcmulW3
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW3.v
+R17
 !i10b 1
-!s100 Z5@?:Q]_D]z^R?S92W4T23
-IPFZ^aV4dE:Pb8lLCR9Koi3
+!s100 ^UVeo=jgSNhozR@mHUoX]3
+I0mB2J3Ta>hX@=a76cmhRY2
 R2
-w1795538950
-8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_butterflyW1.v
-FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_butterflyW1.v
-!i122 2
-L0 3 116
-R10
+w1795464752
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW3.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW3.v
+!i122 13
+L0 25 36
 R11
+R12
 r1
 !s85 0
 31
-R12
-!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_butterflyW1.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_butterflyW1.v|
+R18
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW3.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW3.v|
 !i113 0
-R13
 R14
 R15
-ntb_butterfly@w1
+R16
+ncmul@w3
+vctrl_fsm
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/ctrl_fsm.v
+Z22 !s110 1796081054
+!i10b 1
+!s100 R8j3mcDgHLFMeUn4FCZMS0
+I5g>0QAL6GDW;BgI7<c8?M3
+R2
+w1796080787
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/ctrl_fsm.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/ctrl_fsm.v
+!i122 2
+L0 15 53
+R11
+R12
+r1
+!s85 0
+31
+Z23 !s108 1796081054.000000
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/ctrl_fsm.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/ctrl_fsm.v|
+!i113 0
+R14
+R15
+R16
+vdft8_core
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/dft8_core.v
+R9
+!i10b 1
+!s100 ;]8YdU<PKEECP^U0H_@781
+I?4HSW;KhSTj:c]mK@;4YI3
+R2
+w1796073780
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/dft8_core.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/dft8_core.v
+!i122 9
+L0 24 55
+R11
+R12
+r1
+!s85 0
+31
+R13
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/dft8_core.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/dft8_core.v|
+!i113 0
+R14
+R15
+R16
+vfft8
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8.v
+R19
+!i10b 1
+!s100 2E2@92jGgee^G39QDD0ea3
+I9fJ@=I4SVm>=R0SM>:na=3
+R2
+w1795539774
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8.v
+!i122 18
+L0 17 80
+R11
+R12
+r1
+!s85 0
+31
+R21
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8.v|
+!i113 0
+R14
+R15
+R16
+vfft8c
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8c.v
+R9
+!i10b 1
+!s100 S?Lm3XZg2lM>S1]ao42bY2
+Ig8aV<@;aSDY>RT<[b_[_]3
+R2
+R10
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8c.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8c.v
+!i122 8
+L0 14 60
+R11
+R12
+r1
+!s85 0
+31
+R13
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8c.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8c.v|
+!i113 0
+R14
+R15
+R16
+vidft8
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8.v
+Z24 !s110 1796081055
+!i10b 1
+!s100 F>Qeo;8TfIBZTlKIo2ViZ0
+I6IQOllbQLn[Ko]cY]mCmF3
+R2
+R10
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8.v
+!i122 7
+L0 6 28
+R11
+R12
+r1
+!s85 0
+31
+Z25 !s108 1796081055.000000
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8.v|
+!i113 0
+R14
+R15
+R16
+vidft8_core
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8_core.v
+R24
+!i10b 1
+!s100 ETGfgZLn6edjJ063Edz;T0
+IR5UliB4<57Bgc2jdXj5DK2
+R2
+w1796073783
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8_core.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8_core.v
+!i122 6
+L0 23 47
+R11
+R12
+r1
+!s85 0
+31
+R25
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8_core.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8_core.v|
+!i113 0
+R14
+R15
+R16
+vinput_buffer
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/input_buffer.v
+R24
+!i10b 1
+!s100 =XQd_V>Y_LhZdm6K<Y3kL3
+ITU<2cfUWIm9zOE]<SmSmB0
+R2
+R10
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/input_buffer.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/input_buffer.v
+!i122 5
+L0 23 45
+R11
+R12
+r1
+!s85 0
+31
+R25
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/input_buffer.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/input_buffer.v|
+!i113 0
+R14
+R15
+R16
+vresult_formatter
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/result_formatter.v
+R22
+!i10b 1
+!s100 zaRf`YMce1bKA<`:[6djI2
+I^NOX:CcgRQGPTT^ea33OL1
+R2
+w1796080790
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/result_formatter.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/result_formatter.v
+!i122 1
+L0 17 69
+R11
+R12
+r1
+!s85 0
+31
+R23
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/result_formatter.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/result_formatter.v|
+!i113 0
+R14
+R15
+R16
+vtb_top
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_top.v
+R19
+!i10b 1
+!s100 005anCSX6U49UTgXAVi7k2
+IKWn@R1Kz5DGG[4JVJK:Fc0
+R2
+w1796080793
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_top.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_top.v
+!i122 19
+L0 3 81
+R11
+R12
+r1
+!s85 0
+31
+R21
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_top.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_top.v|
+!i113 0
+R14
+R15
+R16
+vtop
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/top.v
+R22
+!i10b 1
+!s100 aAPXiH]3Pz]nk>>1ah46Z3
+I1IlMDal`Bed23^cR[DY;d1
+R2
+w1796080784
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/top.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/top.v
+!i122 0
+L0 21 83
+R11
+R12
+r1
+!s85 0
+31
+R23
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/top.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/top.v|
+!i113 0
+R14
+R15
+R16
+vuart_rx
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_rx.v
+R24
+!i10b 1
+!s100 >YY3RO_Zi_V7J@c]Pzb043
+IDn8DEi^cQFSRHRAfJhmWW3
+R2
+R10
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_rx.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_rx.v
+!i122 4
+L0 17 74
+R11
+R12
+r1
+!s85 0
+31
+R25
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_rx.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_rx.v|
+!i113 0
+R14
+R15
+R16
+vuart_tx
+2C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_tx.v
+R22
+!i10b 1
+!s100 7WE1=VjWG]J[OAVNj4=fZ2
+I[7`d3Ij28`Ez41KZo9XXH1
+R2
+R10
+8C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_tx.v
+FC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_tx.v
+!i122 3
+L0 13 48
+R11
+R12
+r1
+!s85 0
+31
+R23
+!s107 C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_tx.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT|C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_tx.v|
+!i113 0
+R14
+R15
+R16

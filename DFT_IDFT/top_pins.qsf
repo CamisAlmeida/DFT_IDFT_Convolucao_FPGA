@@ -1,0 +1,14 @@
+# Pinos da DE10-Lite para o top.v  (copie para o .qsf do projeto ou use Assignments > Import Assignments)
+# CONFIRA cada pino no manual da DE10-Lite antes de gravar.
+set_location_assignment PIN_P11 -to CLOCK_50
+set_location_assignment PIN_B8  -to KEY0
+set_location_assignment PIN_AB5 -to UART_RX     ;# ARDUINO_IO0
+set_location_assignment PIN_AB6 -to UART_TX     ;# ARDUINO_IO1
+set_location_assignment PIN_A8  -to LEDR[0]
+set_location_assignment PIN_A9  -to LEDR[1]
+set_location_assignment PIN_A10 -to LEDR[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V SCHMITT TRIGGER" -to KEY0
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_RX
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_TX
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[*]
