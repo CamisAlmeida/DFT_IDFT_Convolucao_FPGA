@@ -1,6 +1,5 @@
-# Reading pref.tcl
 # //  Questa Altera Starter FPGA Edition-64
-# //  Version 2025.2 win64 May 31 2025
+# //  Version 2025.2 linux_x86_64 May 31 2025
 # //
 # // Unpublished work. Copyright 2025 Siemens
 # //
@@ -24,287 +23,164 @@
 # vmap work rtl_work
 # Questa Altera Starter FPGA Edition-64 vmap 2025.2 Lib Mapping Utility 2025.05 May 31 2025
 # vmap work rtl_work 
-# ** Note: (vmap-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
-# Copying c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini to modelsim.ini
+# ** Note: (vmap-220) '/home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# Copying /home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini to modelsim.ini
 # Modifying modelsim.ini
 # 
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/top.v}
+# vlog  -work work +incdir+/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW3.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:14 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/top.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module top
-# 
-# Top level modules:
-# 	top
-# End time: 20:24:14 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/result_formatter.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:14 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/result_formatter.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module result_formatter
-# 
-# Top level modules:
-# 	result_formatter
-# End time: 20:24:14 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/ctrl_fsm.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:14 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/ctrl_fsm.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module ctrl_fsm
-# 
-# Top level modules:
-# 	ctrl_fsm
-# End time: 20:24:14 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_tx.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:14 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_tx.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module uart_tx
-# 
-# Top level modules:
-# 	uart_tx
-# End time: 20:24:14 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_rx.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:15 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/uart_rx.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module uart_rx
-# 
-# Top level modules:
-# 	uart_rx
-# End time: 20:24:15 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/input_buffer.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:15 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/input_buffer.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module input_buffer
-# 
-# Top level modules:
-# 	input_buffer
-# End time: 20:24:15 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8_core.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:15 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8_core.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module idft8_core
-# 
-# Top level modules:
-# 	idft8_core
-# End time: 20:24:15 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:15 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/idft8.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module idft8
-# 
-# Top level modules:
-# 	idft8
-# End time: 20:24:15 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8c.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:16 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8c.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module fft8c
-# 
-# Top level modules:
-# 	fft8c
-# End time: 20:24:16 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/dft8_core.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:16 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/dft8_core.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module dft8_core
-# 
-# Top level modules:
-# 	dft8_core
-# End time: 20:24:16 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmd_parser.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:16 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmd_parser.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module cmd_parser
-# 
-# Top level modules:
-# 	cmd_parser
-# End time: 20:24:16 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/bfly_c.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:16 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/bfly_c.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module bfly_c
-# 
-# Top level modules:
-# 	bfly_c
-# End time: 20:24:16 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW1.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:17 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW1.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module cmulW1
-# 
-# Top level modules:
-# 	cmulW1
-# End time: 20:24:17 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW3.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:17 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW3.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module cmulW3
-# 
-# Top level modules:
-# 	cmulW3
-# End time: 20:24:17 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW2.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:17 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW2.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module butterflyW2
-# 
-# Top level modules:
-# 	butterflyW2
-# End time: 20:24:17 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW0.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:17 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW0.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module butterflyW0
-# 
-# Top level modules:
-# 	butterflyW0
-# End time: 20:24:17 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW3.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:18 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW3.v 
+# Start time: 20:16:37 on Dec 02,2026
+# vlog -reportprogress 300 -work work "+incdir+/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW3.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
 # -- Compiling module butterflyW3
 # 
 # Top level modules:
 # 	butterflyW3
-# End time: 20:24:18 on Nov 30,2026, Elapsed time: 0:00:00
+# End time: 20:16:37 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW1.v}
+# vlog  -work work +incdir+/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW3.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:18 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/butterflyW1.v 
+# Start time: 20:16:37 on Dec 02,2026
+# vlog -reportprogress 300 -work work "+incdir+/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/cmulW3.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module butterflyW1
+# -- Compiling module cmulW3
 # 
 # Top level modules:
-# 	butterflyW1
-# End time: 20:24:18 on Nov 30,2026, Elapsed time: 0:00:00
+# 	cmulW3
+# End time: 20:16:37 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8.v}
+# 
+# vlog  -work work +incdir+/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_butterflyW3.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:18 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/fft8.v 
+# Start time: 20:16:37 on Dec 02,2026
+# vlog -reportprogress 300 -work work "+incdir+/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_butterflyW3.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module fft8
+# -- Compiling module tb_butterflyW3
 # 
 # Top level modules:
-# 	fft8
-# End time: 20:24:18 on Nov 30,2026, Elapsed time: 0:00:00
+# 	tb_butterflyW3
+# End time: 20:16:37 on Dec 02,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # 
-# vlog  -work work +incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT {C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_top.v}
-# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 20:24:18 on Nov 30,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT" C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_top.v 
-# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module tb_top
-# 
-# Top level modules:
-# 	tb_top
-# End time: 20:24:18 on Nov 30,2026, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# 
-# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L fiftyfivenm_ver -L rtl_work -L work -voptargs="+acc"  tb_top
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L fiftyfivenm_ver -L rtl_work -L work -voptargs="+acc"  tb_butterflyW3
 # ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
-# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L fiftyfivenm_ver -L rtl_work -L work -voptargs=""+acc"" tb_top 
-# Start time: 20:24:19 on Nov 30,2026
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L fiftyfivenm_ver -L rtl_work -L work -voptargs=""+acc"" tb_butterflyW3 
+# Start time: 20:16:37 on Dec 02,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
 # ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
-# ** Note: (vopt-143) Recognized 1 FSM in module "ctrl_fsm(fast)".
-# ** Note: (vopt-143) Recognized 1 FSM in module "cmd_parser(fast)".
-# ** Note: (vopt-143) Recognized 1 FSM in module "result_formatter(fast)".
-# ** Note: (vopt-143) Recognized 1 FSM in module "uart_rx(fast)".
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
-# Loading work.tb_top(fast)
-# Loading work.top(fast)
-# Loading work.uart_rx(fast)
-# Loading work.cmd_parser(fast)
-# Loading work.input_buffer(fast)
-# Loading work.dft8_core(fast)
-# Loading work.fft8(fast)
-# Loading work.butterflyW0(fast)
-# Loading work.butterflyW2(fast)
-# Loading work.butterflyW1(fast)
-# Loading work.cmulW1(fast)
-# Loading work.butterflyW3(fast)
-# Loading work.cmulW3(fast)
-# Loading work.idft8_core(fast)
-# Loading work.idft8(fast)
-# Loading work.fft8c(fast)
-# Loading work.bfly_c(fast)
-# Loading work.bfly_c(fast__1)
-# Loading work.bfly_c(fast__2)
-# Loading work.bfly_c(fast__3)
-# Loading work.bfly_c(fast__4)
-# Loading work.bfly_c(fast__5)
-# Loading work.bfly_c(fast__6)
-# Loading work.ctrl_fsm(fast)
-# Loading work.result_formatter(fast)
-# Loading work.uart_tx(fast)
-# 
-# add wave *
-# view structure
-# .main_pane.structure.interior.cs.body.struct
-# view signals
-# .main_pane.objects.interior.cs.body.tree
-# run -all
-# LINE:ffff000a 0002fffe 0003fffe 0000fffe fff80000 fffe0002 00020000 0008fffe
-# LINE:00020001 00040003 ffff0000 ffff0000
-# LINE:ffd7003f 00200082 0021fec5 ffd80082 004a0000 ff4a00c1 00b60000 ffb6ff3f
-# LINE:0005ffff 007fff80 fff80003 003f0000
-# LED apos erro = 010
-# LINE:00010001 00010001 00010001 00010001 00000000 00000000 00000000 00000000
-# FIM
-# ** Note: $finish    : C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_top.v(80)
-#    Time: 5049100 ns  Iteration: 0  Instance: /tb_top
-# 1
-# Break in Module tb_top at C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_top.v line 80
-# End time: 20:34:48 on Nov 30,2026, Elapsed time: 0:10:29
-# Errors: 0, Warnings: 1
+# ** Error: /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/tb_butterflyW3.v(18): Module 'bfly_c' is not defined.
+#  For instance 'gen' at path 'tb_butterflyW3'
+# Optimization failed
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=1, Warnings=1.
+# Error loading design
+# Error: Error loading design
+#        Pausing macro execution
+# MACRO ./DFT_IDFT_run_msim_rtl_verilog.do PAUSED at line 13
+
+
+
+
+vsim -c work.tb_butterflyW1 -do "run -all"
+# vsim -c work.tb_butterflyW1 -do "run -all" 
+# Start time: 20:16:37 on Dec 02,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+# ** Error: (vopt-11) Could not find work.tb_butterflyW1.
+# Optimization failed
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=2, Warnings=1.
+# Error loading design
+# Error: Error loading design
+#        Pausing macro execution
+# MACRO ./DFT_IDFT_run_msim_rtl_verilog.do PAUSED at line 13
+
+vlog tb_butterflyW1.v butterflyW0.v butterflyW1.v butterflyW2.v butterflyW3.v cmulW1.v cmulW3.v bfly_c.v
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:16:48 on Dec 02,2026
+# vlog -reportprogress 300 tb_butterflyW1.v butterflyW0.v butterflyW1.v butterflyW2.v butterflyW3.v cmulW1.v cmulW3.v bfly_c.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# ** Error: (vlog-7) Failed to open design unit file "tb_butterflyW1.v" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 20:16:48 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+# /home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/vlog failed.
+vsim -c work.tb_butterflyW1 -do "run -all; quit -f"
+# vsim -c work.tb_butterflyW1 -do "run -all; quit -f" 
+# Start time: 20:16:37 on Dec 02,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+# ** Error: (vopt-11) Could not find work.tb_butterflyW1.
+# Optimization failed
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=3, Warnings=1.
+# Error loading design
+# Error: Error loading design
+#        Pausing macro execution
+# MACRO ./DFT_IDFT_run_msim_rtl_verilog.do PAUSED at line 13
+vlog tb_butterflyW1.v butterflyW0.v butterflyW1.v butterflyW2.v butterflyW3.v cmulW1.v cmulW3.v bfly_c.v
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:16:49 on Dec 02,2026
+# vlog -reportprogress 300 tb_butterflyW1.v butterflyW0.v butterflyW1.v butterflyW2.v butterflyW3.v cmulW1.v cmulW3.v bfly_c.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# ** Error: (vlog-7) Failed to open design unit file "tb_butterflyW1.v" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 20:16:49 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+# /home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/vlog failed.
+vsim -c work.tb_butterflyW1 -do "run -all; quit -f"
+# vsim -c work.tb_butterflyW1 -do "run -all; quit -f" 
+# Start time: 20:16:37 on Dec 02,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+# ** Error: (vopt-11) Could not find work.tb_butterflyW1.
+# Optimization failed
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=4, Warnings=1.
+# Error loading design
+# Error: Error loading design
+#        Pausing macro execution
+# MACRO ./DFT_IDFT_run_msim_rtl_verilog.do PAUSED at line 13
+vlog tb_butterflyW1.v butterflyW0.v butterflyW1.v butterflyW2.v butterflyW3.v cmulW1.v cmulW3.v bfly_c.v
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:16:57 on Dec 02,2026
+# vlog -reportprogress 300 tb_butterflyW1.v butterflyW0.v butterflyW1.v butterflyW2.v butterflyW3.v cmulW1.v cmulW3.v bfly_c.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# ** Error: (vlog-7) Failed to open design unit file "tb_butterflyW1.v" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 20:16:57 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+# /home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/vlog failed.
+vsim -c work.tb_butterflyW1 -do "run -all; quit -f"
+# vsim -c work.tb_butterflyW1 -do "run -all; quit -f" 
+# Start time: 20:16:37 on Dec 02,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+# ** Error: (vopt-11) Could not find work.tb_butterflyW1.
+# Optimization failed
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=5, Warnings=1.
+# Error loading design
+# Error: Error loading design
+#        Pausing macro execution
+# MACRO ./DFT_IDFT_run_msim_rtl_verilog.do PAUSED at line 13
+exec grep -c "bfly_c" tb_butterflyW1.v
+# grep: tb_butterflyW1.v: No such file or directory
+exec grep -n "^module" tb_butterflyW1.v
+# grep: tb_butterflyW1.v: No such file or directory
+
+
+quit -sim
+cd /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT
+# End time: 20:17:15 on Dec 02,2026, Elapsed time: 0:00:38
+# Errors: 5, Warnings: 1
+# reading /home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini
+pwd
+# /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT
+ls tb_butterfly*
+# tb_butterflyW0.v
+# tb_butterflyW0.v.bak
+# tb_butterflyW1.v
+# tb_butterflyW1.v.bak
+# tb_butterflyW2.v
+# tb_butterflyW2.v.bak
+# tb_butterflyW3.v
+# tb_butterflyW3.v.bak
+
+vsim -c work.tb_butterflyW1 -l saida_butterflyW1.txt -do "run -all"

@@ -1,0 +1,70 @@
+# End time: 20:17:43 on Dec 02,2026, Elapsed time: 0:00:04
+# Errors: 0, Warnings: 0
+# ** Note: (vsim-220) '/home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# vsim -c work.tb_butterflyW3 -l saida_butterflyW3.txt -do "run -all" 
+# Start time: 20:17:43 on Dec 02,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) '/home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# ** Error: (vopt-11) Could not find work.tb_butterflyW3.
+# Optimization failed
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=1, Warnings=0.
+# Error loading design
+# Error: Error loading design
+#        Pausing macro execution
+# MACRO ./DFT_IDFT_run_msim_rtl_verilog.do PAUSED at line 13
+vlog tb_butterflyW3.v butterflyW0.v butterflyW1.v butterflyW2.v butterflyW3.v cmulW1.v cmulW3.v bfly_c.v
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:18:18 on Dec 02,2026
+# vlog -reportprogress 300 tb_butterflyW3.v butterflyW0.v butterflyW1.v butterflyW2.v butterflyW3.v cmulW1.v cmulW3.v bfly_c.v 
+# ** Note: (vlog-220) '/home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# -- Compiling module tb_butterflyW3
+# -- Compiling module butterflyW0
+# -- Compiling module butterflyW1
+# -- Compiling module butterflyW2
+# -- Compiling module butterflyW3
+# -- Compiling module cmulW1
+# -- Compiling module cmulW3
+# -- Compiling module bfly_c
+# 
+# Top level modules:
+# 	tb_butterflyW3
+# 	butterflyW0
+# 	butterflyW1
+# 	butterflyW2
+# End time: 20:18:18 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vsim -c work.tb_butterflyW3 -l saida_butterflyW3.txt -do "run -all"
+# vsim -c work.tb_butterflyW3 -l saida_butterflyW3.txt -do "run -all" 
+# Start time: 20:17:43 on Dec 02,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) '/home/camis/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# Loading work.tb_butterflyW3(fast)
+# run -all
+# --- tb_butterflyW3: casos dirigidos ---
+# A=(    0,    0) B=(    0,    0) | X=(    0,    0) Y=(    0,    0) |   OK
+# A=(  100,  -50) B=(    0,    0) | X=(  100,  -50) Y=(  100,  -50) |   OK
+# A=(    0,    0) B=(  100,    0) | X=(  -71,  -71) Y=(   71,   71) |   OK
+# A=(    0,    0) B=(    0,  100) | X=(   70,  -71) Y=(  -70,   71) |   OK
+# A=(   10,   20) B=(   30,   40) | X=(   17,  -30) Y=(    3,   70) |   OK
+# A=(  -10,  -20) B=(  -30,  -40) | X=(  -18,   29) Y=(   -2,  -69) |   OK
+# A=(   50,  -60) B=(  -70,   80) | X=(  156,  -68) Y=(  -56,  -52) |   OK
+# A=(  127,  127) B=(  127,  127) | X=(  127,  -53) Y=(  127,  307) |   OK
+# A=( -128, -128) B=( -128, -128) | X=( -128,   53) Y=( -128, -309) |   OK
+# A=(  127, -128) B=( -128,  127) | X=(  307, -128) Y=(  -53, -128) |   OK
+# A=( 2000, 2000) B=( 2000, 2000) | X=( 2000, -829) Y=( 2000, 4829) |   OK
+# A=(-2000,-2000) B=(-2000,-2000) | X=(-2000,  828) Y=(-2000,-4828) |   OK
+# A=( 2000,-2000) B=(-2000, 2000) | X=( 4828,-2000) Y=( -828,-2000) |   OK
+# A=(    1,    1) B=(    1,    1) | X=(    1,   -1) Y=(    1,    3) |   OK
+# A=(   -1,   -1) B=(   -1,   -1) | X=(   -1,    0) Y=(   -1,   -2) |   OK
+# --------------------------------------------------
+# casos testados                         : 5015
+# diferencas vs modelo inteiro do hardware: 0
+# diferencas vs bfly_c generica (TW=3)    : 0
+# erro maximo vs multiplicacao exata      : 1.048878 LSB
+# PASSOU
+# ** Note: $finish    : tb_butterflyW3.v(88)
+#    Time: 5015 ns  Iteration: 0  Instance: /tb_butterflyW3
+# 1
+# Break at tb_butterflyW3.v line 88
+# End time: 20:23:32 on Dec 02,2026, Elapsed time: 0:05:49
+# Errors: 1, Warnings: 0

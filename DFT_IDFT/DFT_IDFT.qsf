@@ -39,7 +39,7 @@
 
 set_global_assignment -name FAMILY "MAX 10"
 set_global_assignment -name DEVICE 10M50DAF484C7G
-set_global_assignment -name TOP_LEVEL_ENTITY top
+set_global_assignment -name TOP_LEVEL_ENTITY butterflyW3
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 25.1STD.0
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "16:01:58  NOVEMBER 23, 2026"
 set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
@@ -57,7 +57,7 @@ set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
-set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_top -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_butterflyW3 -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_cmul_Gauss -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME dut -section_id tb_cmul_Gauss
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_cmul_Gauss -section_id tb_cmul_Gauss
@@ -85,40 +85,51 @@ set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_fft8 -section_id tb_ff
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_cores -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME dut -section_id tb_cores
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_cores -section_id tb_cores
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_top -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME dut -section_id tb_top
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_top -section_id tb_top
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_conv_q14 -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME dut -section_id tb_conv_q14
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_conv_q14 -section_id tb_conv_q14
 set_global_assignment -name SDC_FILE top.sdc
-set_global_assignment -name VERILOG_FILE top.v
-set_global_assignment -name VERILOG_FILE tb_top.v
-set_global_assignment -name VERILOG_FILE result_formatter.v
-set_global_assignment -name VERILOG_FILE ctrl_fsm.v
+set_global_assignment -name VERILOG_FILE butterflyW3.v
 set_global_assignment -name VERILOG_FILE uart_tx.v
 set_global_assignment -name VERILOG_FILE uart_rx.v
-set_global_assignment -name VERILOG_FILE tb_uart_parser.v
-set_global_assignment -name VERILOG_FILE tb_idft8.v
+set_global_assignment -name VERILOG_FILE dft8_core.v
 set_global_assignment -name VERILOG_FILE tb_cores.v
-set_global_assignment -name VERILOG_FILE tb_cmulConst.v
+set_global_assignment -name VERILOG_FILE tb_fft8.v
 set_global_assignment -name VERILOG_FILE input_buffer.v
+set_global_assignment -name VERILOG_FILE cmd_parser.v
+set_global_assignment -name VERILOG_FILE ctrl_fsm.v
+set_global_assignment -name VERILOG_FILE tb_butterflyW0.v
+set_global_assignment -name VERILOG_FILE cmul_Gauss.v
+set_global_assignment -name VERILOG_FILE cmulW3.v
+set_global_assignment -name VERILOG_FILE cmd_parser_q.v
+set_global_assignment -name VERILOG_FILE butterflyW1.v
+set_global_assignment -name VERILOG_FILE idft8_core_q.v
+set_global_assignment -name VERILOG_FILE result_formatter.v
+set_global_assignment -name VERILOG_FILE bfly_c.v
+set_global_assignment -name VERILOG_FILE tb_cmulW3.v
+set_global_assignment -name VERILOG_FILE butterflyW0.v
+set_global_assignment -name VERILOG_FILE tb_idft8.v
+set_global_assignment -name VERILOG_FILE butterflyW2.v
+set_global_assignment -name VERILOG_FILE top.v
+set_global_assignment -name VERILOG_FILE fft8.v
+set_global_assignment -name VERILOG_FILE tb_cmulConst.v
+set_global_assignment -name VERILOG_FILE tb_cmul_Gauss.v
 set_global_assignment -name VERILOG_FILE idft8_core.v
+set_global_assignment -name VERILOG_FILE tb_conv_q14.v
+set_global_assignment -name VERILOG_FILE tb_top.v
+set_global_assignment -name VERILOG_FILE dft8_core_q.v
 set_global_assignment -name VERILOG_FILE idft8.v
 set_global_assignment -name VERILOG_FILE fft8c.v
-set_global_assignment -name VERILOG_FILE dft8_core.v
-set_global_assignment -name VERILOG_FILE cmd_parser.v
-set_global_assignment -name VERILOG_FILE bfly_c.v
-set_global_assignment -name VERILOG_FILE cmul_Gauss.v
-set_global_assignment -name VERILOG_FILE tb_cmul_Gauss.v
-set_global_assignment -name VERILOG_FILE cmulW1.v
-set_global_assignment -name VERILOG_FILE cmulW3.v
-set_global_assignment -name VERILOG_FILE tb_cmulW1.v
-set_global_assignment -name VERILOG_FILE tb_cmulW3.v
-set_global_assignment -name VERILOG_FILE butterflyW2.v
-set_global_assignment -name VERILOG_FILE tb_butterflyW2.v
-set_global_assignment -name VERILOG_FILE butterflyW0.v
-set_global_assignment -name VERILOG_FILE tb_butterflyW0.v
-set_global_assignment -name VERILOG_FILE butterflyW3.v
 set_global_assignment -name VERILOG_FILE tb_butterflyW3.v
-set_global_assignment -name VERILOG_FILE butterflyW1.v
+set_global_assignment -name VERILOG_FILE cmulW1.v
+set_global_assignment -name VERILOG_FILE tb_uart_parser.v
 set_global_assignment -name VERILOG_FILE tb_butterflyW1.v
-set_global_assignment -name VERILOG_FILE fft8.v
-set_global_assignment -name VERILOG_FILE tb_fft8.v
+set_global_assignment -name VERILOG_FILE tb_cmulW1.v
+set_global_assignment -name VERILOG_FILE tb_butterflyW2.v
+set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
@@ -131,8 +142,6 @@ set_global_assignment -name EDA_TEST_BENCH_FILE tb_butterflyW3.v -section_id tb_
 set_global_assignment -name EDA_TEST_BENCH_FILE tb_butterflyW1.v -section_id tb_butterflyW1
 set_global_assignment -name EDA_TEST_BENCH_FILE tb_fft8.v -section_id tb_fft8
 set_global_assignment -name EDA_TEST_BENCH_FILE tb_cores.v -section_id tb_cores
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_top -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME dut -section_id tb_top
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_top -section_id tb_top
 set_global_assignment -name EDA_TEST_BENCH_FILE tb_top.v -section_id tb_top
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_conv_q14.v -section_id tb_conv_q14
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

@@ -55,6 +55,6 @@ module tb_cores;
 			run(t);
 		end
 		$display("FIM: erros(>2)=%0d  erro_max=%0d", errs, maxerr);
-		$finish;
+		$stop;
 	end
 endmodule

@@ -1,0 +1,4 @@
+1 6 cmulW3 4 fast 61 /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/work 0 0 0 0 55 0
+1 11 butterflyW3 4 fast 61 /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/work 0 0 0 0 94 0
+1 6 bfly_c 4 fast 61 /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/work 0 0 0 0 245 0
+1 14 tb_butterflyW3 4 fast 61 /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/work 0 0 180224 0 896 0

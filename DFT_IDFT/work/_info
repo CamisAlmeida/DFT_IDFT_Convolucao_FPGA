@@ -1,8 +1,14 @@
 m255
 K4
 z2
+Z0 !s12c _opt1
+Z1 !s99 nomlopt
+!s12c _opt2
+R1
+R0
+R1
 !s12c _opt
-Z0 !s99 nomlopt
+R1
 !s11f vlog 2025.2 2025.05, May 31 2025
 13
 !s112 1.1
@@ -10,349 +16,487 @@ Z0 !s99 nomlopt
 !i10e 25
 !i10f 100
 cModel Technology
-Z1 dC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT
-T_opt
+Z2 dC:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT
+T_opt1
 !i145 1
 !i144 0
-!s110 1796074617
-VnTO`e:hYZ3balS2ZIm`2K2
-04 8 4 work tb_cores fast 0
-=1-6432a8188bca-6b0dec78-b0-44dc
-R0
-!s12f OEM100
-!s12b OEM100
-!s124 OEM10U32 
-!s135 nogc
-o-quiet -auto_acc_if_foreign -work work +acc
-tCvgOpt 0 defaultOptions 1107585188
-n@_opt
-OL;O;2025.2;82
-vbfly_c
-Z2 2tb_cores.v|dft8_core.v|idft8_core.v|fft8.v|idft8.v|fft8c.v|bfly_c.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v
-Z3 !s110 1796074615
-!i10b 1
-!s100 cmY66i?FBS9mGaVOn>b;[0
-I`=d9085lKEY04M73?UBND3
+!s110 1796253499
+VAMn<zi=lX`W0f]RjSHX9o2
+04 14 4 work tb_butterflyW3 fast 0
+=2-00e02542315c-6b10a73a-e696c-941f
 R1
-Z4 w1796073786
+Z3 !s12f OEM100
+Z4 !s12b OEM100
+Z5 !s124 OEM10U4 
+Z6 !s135 nogc
+Z7 o-quiet -auto_acc_if_foreign -work work
+Z8 tCvgOpt 0
+n@_opt1
+Z9 OL;O;2025.2;82
+T_opt2
+!i145 1
+!i144 0
+!s110 1796253249
+VBJC6JN][4kfdSHKND=2b>0
+04 14 4 work tb_butterflyW1 fast 0
+=1-00e02542315c-6b10a641-bcef5-90e8
+R1
+R3
+R4
+R5
+R6
+R7
+R8
+n@_opt2
+R9
+R2
+vbfly_c
+Z10 2tb_butterflyW3.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v|bfly_c.v
+Z11 !s110 1796253498
+!i10b 1
+!s100 7V`]<cLV^;9:1=OE2=B240
+IfBmChaSIicK7zZ0`FnQKF0
+Z12 d/home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT
+Z13 w1796253042
 8bfly_c.v
 Fbfly_c.v
-Z5 8tb_cores.v
-Z6 Ftb_cores.v
-!i122 0
+Z14 8tb_butterflyW3.v
+Z15 Ftb_butterflyW3.v
+!i122 7
 L0 7 47
-Z7 VDg1SIo80bB@j0V0VzS_@n1
-Z8 OL;L;2025.2;82
+Z16 VDg1SIo80bB@j0V0VzS_@n1
+Z17 OL;L;2025.2;82
 r1
 !s85 0
 31
-Z9 !s108 1796074615.000000
-Z10 !s107 cmulW3.v|cmulW1.v|butterflyW3.v|butterflyW2.v|butterflyW1.v|butterflyW0.v|bfly_c.v|fft8c.v|idft8.v|fft8.v|idft8_core.v|dft8_core.v|tb_cores.v|
-Z11 !s90 -reportprogress|300|tb_cores.v|dft8_core.v|idft8_core.v|fft8.v|idft8.v|fft8c.v|bfly_c.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v|
+Z18 !s108 1796253498.000000
+Z19 !s107 bfly_c.v|cmulW3.v|cmulW1.v|butterflyW3.v|butterflyW2.v|butterflyW1.v|butterflyW0.v|tb_butterflyW3.v|
+Z20 !s90 -reportprogress|300|tb_butterflyW3.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v|bfly_c.v|
 !i113 0
-Z12 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-Z13 tCvgOpt 0 defaultOptions 1085333592
+Z21 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R8
 vbutterflyW0
-R2
-R3
+R10
+R11
 !i10b 1
-!s100 8S=5BioIHOFQMZ@0]k4CU2
-I:Xk^CokV4niP_<X?[@PAP2
-R1
-R4
+!s100 =>6Qb_MmW^VQD8:dM]NAZ1
+IXTXAb57ROf`P7OXg@L9N50
+R12
+R13
 8butterflyW0.v
 FbutterflyW0.v
-R5
-R6
-!i122 0
+R14
+R15
+!i122 7
 L0 22 14
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R18
+R19
+R20
 !i113 0
-R12
-R13
+R21
+R8
 nbutterfly@w0
 vbutterflyW1
-R2
-R3
+R10
+R11
 !i10b 1
-!s100 ^<RN5ODHFD:i7oCZiOef[3
-Ioe2aiI?S^HiD]Lej>d6Vd0
-R1
-R4
+!s100 gCU^H<<edn`KmPdQR[egD3
+IL`jY1j45>JTZTd2@bP1Zd3
+R12
+R13
 8butterflyW1.v
 FbutterflyW1.v
-R5
-R6
-!i122 0
-Z14 L0 24 20
-R7
-R8
+R14
+R15
+!i122 7
+Z22 L0 24 20
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R18
+R19
+R20
 !i113 0
-R12
-R13
+R21
+R8
 nbutterfly@w1
 vbutterflyW2
-R2
-R3
+R10
+R11
 !i10b 1
-!s100 N_^RSNGX9JJBcdeJ;CbUD1
-IWzPGa7m?n9TPOHBlU68_L2
-R1
-R4
+!s100 DiGA2cS<PV<gH:VH>hD:@1
+I7;c;mYC:>SjF[<<hmzN5Q3
+R12
+R13
 8butterflyW2.v
 FbutterflyW2.v
-R5
-R6
-!i122 0
+R14
+R15
+!i122 7
 L0 18 14
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R18
+R19
+R20
 !i113 0
-R12
-R13
+R21
+R8
 nbutterfly@w2
 vbutterflyW3
-R2
-R3
+R10
+R11
 !i10b 1
-!s100 iDABOGdn^YX4;mjiNzFlT2
-IXagIXDDBfC]W@aC[WiJ`A1
-R1
-R4
+!s100 >:W[>@JIKUE[X`334VCh[0
+Ik:n9`eU`Iaam?Y@nAXiOS0
+R12
+R13
 8butterflyW3.v
 FbutterflyW3.v
-R5
-R6
-!i122 0
 R14
-R7
-R8
+R15
+!i122 7
+R22
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R18
+R19
+R20
 !i113 0
-R12
-R13
+R21
+R8
 nbutterfly@w3
 vcmulW1
-R2
-R3
+R10
+R11
 !i10b 1
-!s100 P;^Jk4fA6ibS^kW4:8MhR1
-IAYzP2i@Zk0j:2EBYRK_]d0
-R1
-R4
+!s100 T8_UdSaQcdNlLIj7<9V;T0
+I>CaG7?_HXNP8LRS7Fb]nD2
+R12
+R13
 8cmulW1.v
 FcmulW1.v
-R5
-R6
-!i122 0
+R14
+R15
+!i122 7
 L0 25 37
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R18
+R19
+R20
 !i113 0
-R12
-R13
+R21
+R8
 ncmul@w1
 vcmulW3
-R2
-R3
+R10
+R11
 !i10b 1
-!s100 cQzIdlC1ERN^1oMoI1HAB3
-IY<AcO=bFOAGV69@PM9AW<3
-R1
-R4
+!s100 3PnR:I5ejcGY4HGZ4?NEZ0
+IXT36^i^8FJ:a:97:9H5Ld2
+R12
+R13
 8cmulW3.v
 FcmulW3.v
-R5
-R6
-!i122 0
+R14
+R15
+!i122 7
 L0 25 36
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R18
+R19
+R20
 !i113 0
-R12
-R13
+R21
+R8
 ncmul@w3
 vdft8_core
-R2
-R3
+Z23 2tb_conv_q14.v|dft8_core.v|idft8_core.v|dft8_core_q.v|idft8_core_q.v|fft8.v|fft8c.v|idft8.v|bfly_c.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v
+Z24 !s110 1796251005
 !i10b 1
-!s100 2MBSmgKiUZB5Vg[VCz95e3
-I1mome]>MeXDQUX?nlzL7z1
-R1
-R4
+!s100 <c^lYn_CldaI11lcJKQe[0
+I0HnOC]De=zKRL]Hme;E<T0
+R12
+Z25 w1796233168
 8dft8_core.v
 Fdft8_core.v
-R5
-R6
-!i122 0
+Z26 8tb_conv_q14.v
+Z27 Ftb_conv_q14.v
+!i122 4
 L0 24 55
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+Z28 !s108 1796251005.000000
+Z29 !s107 cmulW3.v|cmulW1.v|butterflyW3.v|butterflyW2.v|butterflyW1.v|butterflyW0.v|bfly_c.v|idft8.v|fft8c.v|fft8.v|idft8_core_q.v|dft8_core_q.v|idft8_core.v|dft8_core.v|tb_conv_q14.v|
+Z30 !s90 -reportprogress|300|tb_conv_q14.v|dft8_core.v|idft8_core.v|dft8_core_q.v|idft8_core_q.v|fft8.v|fft8c.v|idft8.v|bfly_c.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v|
 !i113 0
-R12
-R13
-vfft8
-R2
-R3
+R21
+R8
+vdft8_core_q
+R23
+R24
 !i10b 1
-!s100 IDzlz8J>Hzng;]E:NG>dO3
-IkI1l<:nP_D=55A@6jZjUM3
-R1
-R4
+!s100 l2oDj7iM5=j9h>g8z66eI3
+I9c_8Yo]B3H?G]k>l5DiX73
+R12
+R25
+8dft8_core_q.v
+Fdft8_core_q.v
+R26
+R27
+!i122 4
+L0 22 58
+R16
+R17
+r1
+!s85 0
+31
+R28
+R29
+R30
+!i113 0
+R21
+R8
+vfft8
+R23
+R24
+!i10b 1
+!s100 Gfh`fAlJGJk6A7]gUYcOL1
+IPlPbfm1MW2aO>5dBSBQMD2
+R12
+R25
 8fft8.v
 Ffft8.v
-R5
-R6
-!i122 0
+R26
+R27
+!i122 4
 L0 17 80
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R28
+R29
+R30
 !i113 0
-R12
-R13
+R21
+R8
 vfft8c
-R2
-R3
+R23
+R24
 !i10b 1
-!s100 =ZSZ9A4XGo6M`z[d0aX`m0
-IdcBcOzUKjLnMcdkWAN1M@2
-R1
-R4
+!s100 ?Db2b17g050m[DDOZ[@;n3
+IA_>__VOZcnFjVhU^?VSR>3
+R12
+R25
 8fft8c.v
 Ffft8c.v
-R5
-R6
-!i122 0
+R26
+R27
+!i122 4
 L0 14 60
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R28
+R29
+R30
 !i113 0
-R12
-R13
+R21
+R8
 vidft8
-R2
-R3
+R23
+R24
 !i10b 1
-!s100 zkGL]KSFNc:z9zEPaO8U:3
-IM=YFQ;PhlQce01WQk5^OA3
-R1
-R4
+!s100 3aGUjIgO[fH]T=?WjlMbg3
+Icj6K2<l7^g4MLzZ2J?oQ<1
+R12
+R25
 8idft8.v
 Fidft8.v
-R5
-R6
-!i122 0
+R26
+R27
+!i122 4
 L0 6 28
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R28
+R29
+R30
 !i113 0
-R12
-R13
+R21
+R8
 vidft8_core
-R2
-R3
+R23
+R24
 !i10b 1
-!s100 RYK]P8^ff=hIcmhBV^oFd1
-IdK[43QG7gZ>FT8_e;4D8O1
-R1
-R4
+!s100 NZ;INDNme7gd9MG>nYgGl2
+IDiKj@j>FQUDSlD6_1m[8K0
+R12
+R25
 8idft8_core.v
 Fidft8_core.v
-R5
-R6
-!i122 0
+R26
+R27
+!i122 4
 L0 23 47
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+R28
+R29
+R30
 !i113 0
+R21
+R8
+vidft8_core_q
+R23
+R24
+!i10b 1
+!s100 emPESR`zgYOYC=;:1N;L[3
+IPkbBnz4AKU1c5=Sd>8gAK2
+R12
+R25
+8idft8_core_q.v
+Fidft8_core_q.v
+R26
+R27
+!i122 4
+L0 18 48
+R16
+R17
+r1
+!s85 0
+31
+R28
+R29
+R30
+!i113 0
+R21
+R8
+vtb_butterflyW1
+2tb_butterflyW1.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v|bfly_c.v
+!s110 1796253367
+!i10b 1
+!s100 ^i=7CSf`VzE49l3jH>ga43
+IU9NSU<VifII8z6K9JVkSI2
 R12
 R13
+8tb_butterflyW1.v
+Ftb_butterflyW1.v
+!i122 6
+Z31 L0 10 82
+R16
+R17
+r1
+!s85 0
+31
+!s108 1796253367.000000
+!s107 bfly_c.v|cmulW3.v|cmulW1.v|butterflyW3.v|butterflyW2.v|butterflyW1.v|butterflyW0.v|tb_butterflyW1.v|
+!s90 -reportprogress|300|tb_butterflyW1.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v|bfly_c.v|
+!i113 0
+R21
+R8
+ntb_butterfly@w1
+vtb_butterflyW3
+R10
+R11
+!i10b 1
+!s100 RlOzzOYD=e_lM`1L[5G0@3
+IOnlcA@CD;1BQ5YT>0QEXA3
+R12
+R13
+R14
+R15
+!i122 7
+R31
+R16
+R17
+r1
+!s85 0
+31
+R18
+R19
+R20
+!i113 0
+R21
+R8
+ntb_butterfly@w3
+vtb_conv_q14
+R23
+R24
+!i10b 1
+!s100 ga2ECa73j@k?Z?1[N?P;S0
+I8HmLnM`m=`020>BL7jNYn2
+R12
+R25
+R26
+R27
+!i122 4
+L0 9 221
+R16
+R17
+r1
+!s85 0
+31
+R28
+R29
+R30
+!i113 0
+R21
+R8
 vtb_cores
-R2
-R3
+2tb_cores.v|dft8_core.v|idft8_core.v|fft8.v|idft8.v|fft8c.v|bfly_c.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v
+!s110 1796074615
 !i10b 1
 !s100 b_B_X`_FGz:]7=dD;4V@?2
 IV[kKVQWT[Zd^nnbT6Tn?k3
-R1
-R4
-R5
-R6
+R2
+w1796073786
+8tb_cores.v
+Ftb_cores.v
 !i122 0
 L0 3 58
-R7
-R8
+R16
+R17
 r1
 !s85 0
 31
-R9
-R10
-R11
+!s108 1796074615.000000
+!s107 cmulW3.v|cmulW1.v|butterflyW3.v|butterflyW2.v|butterflyW1.v|butterflyW0.v|bfly_c.v|fft8c.v|idft8.v|fft8.v|idft8_core.v|dft8_core.v|tb_cores.v|
+!s90 -reportprogress|300|tb_cores.v|dft8_core.v|idft8_core.v|fft8.v|idft8.v|fft8c.v|bfly_c.v|butterflyW0.v|butterflyW1.v|butterflyW2.v|butterflyW3.v|cmulW1.v|cmulW3.v|
 !i113 0
-R12
-R13
+R21
+tCvgOpt 0 defaultOptions 1085333592

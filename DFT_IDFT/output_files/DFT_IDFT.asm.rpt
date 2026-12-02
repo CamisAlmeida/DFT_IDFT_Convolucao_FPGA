@@ -1,5 +1,5 @@
 Assembler report for DFT_IDFT
-Mon Nov 30 20:23:37 2026
+Wed Dec  2 20:11:16 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -10,7 +10,7 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
   2. Assembler Summary
   3. Assembler Settings
   4. Assembler Generated Files
-  5. Assembler Device Options: C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/output_files/DFT_IDFT.sof
+  5. Assembler Device Options: DFT_IDFT.sof
   6. Assembler Messages
 
 
@@ -38,9 +38,9 @@ on the Quartus Prime software download page.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Mon Nov 30 20:23:37 2026 ;
+; Assembler Status      ; Successful - Wed Dec  2 20:11:16 2026 ;
 ; Revision Name         ; DFT_IDFT                              ;
-; Top-level Entity Name ; top                                   ;
+; Top-level Entity Name ; butterflyW3                           ;
 ; Family                ; MAX 10                                ;
 ; Device                ; 10M50DAF484C7G                        ;
 +-----------------------+---------------------------------------+
@@ -53,23 +53,23 @@ on the Quartus Prime software download page.
 +--------+---------+---------------+
 
 
-+----------------------------------------------------------------------+
-; Assembler Generated Files                                            ;
-+----------------------------------------------------------------------+
-; File Name                                                            ;
-+----------------------------------------------------------------------+
-; C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/output_files/DFT_IDFT.sof ;
-+----------------------------------------------------------------------+
++------------------------------------------------------------------------------------+
+; Assembler Generated Files                                                          ;
++------------------------------------------------------------------------------------+
+; File Name                                                                          ;
++------------------------------------------------------------------------------------+
+; /home/camis/Documentos/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/output_files/DFT_IDFT.sof ;
++------------------------------------------------------------------------------------+
 
 
-+------------------------------------------------------------------------------------------------+
-; Assembler Device Options: C:/camis/DFT_IDFT_Convolucao_FPGA/DFT_IDFT/output_files/DFT_IDFT.sof ;
-+----------------+-------------------------------------------------------------------------------+
-; Option         ; Setting                                                                       ;
-+----------------+-------------------------------------------------------------------------------+
-; JTAG usercode  ; 0x003DF439                                                                    ;
-; Checksum       ; 0x003DF439                                                                    ;
-+----------------+-------------------------------------------------------------------------------+
++----------------------------------------+
+; Assembler Device Options: DFT_IDFT.sof ;
++----------------+-----------------------+
+; Option         ; Setting               ;
++----------------+-----------------------+
+; JTAG usercode  ; 0x00299DB2            ;
+; Checksum       ; 0x00299DB2            ;
++----------------+-----------------------+
 
 
 +--------------------+
@@ -78,15 +78,15 @@ on the Quartus Prime software download page.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Mon Nov 30 20:23:33 2026
+    Info: Processing started: Wed Dec  2 20:11:14 2026
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off DFT_IDFT -c DFT_IDFT
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (115031): Writing out detailed assembly data for power analysis
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 4729 megabytes
-    Info: Processing ended: Mon Nov 30 20:23:37 2026
-    Info: Elapsed time: 00:00:04
-    Info: Total CPU time (on all processors): 00:00:03
+    Info: Peak virtual memory: 383 megabytes
+    Info: Processing ended: Wed Dec  2 20:11:16 2026
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
 
 
