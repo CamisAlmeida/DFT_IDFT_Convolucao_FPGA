@@ -1,0 +1,937 @@
+<mxfile host="app.diagrams.net" pages="6">
+  <diagram name="01 - Visão geral do sistema (Q17.14)" id="ov">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" pageScale="1" pageWidth="1900" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ov_1" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;ARQUITETURA GERAL — SISTEMA DFT / IDFT (núcleos Q17.14, 32 bits)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="1820" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_2" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="Console serial → núcleos em ponto fixo Q17.14 → console serial. Adaptadores 16 b ↔ 32 b ficam no top; os núcleos só enxergam Q17.14" vertex="1">
+          <mxGeometry height="28" width="1820" x="40" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;TERMINAL (PC)&lt;/b&gt;&lt;br&gt;linha ASCII hex&lt;br&gt;F / I + palavras" vertex="1">
+          <mxGeometry height="100" width="170" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;uart_rx&lt;/b&gt;&lt;br&gt;115200 8N1&lt;br&gt;sincronizador 2 FF" vertex="1">
+          <mxGeometry height="100" width="170" x="270" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;cmd_parser&lt;/b&gt;&lt;br&gt;F: 2 palavras · I: 8&lt;br&gt;word_valid / idx&lt;br&gt;frame_done / frame_err" vertex="1">
+          <mxGeometry height="100" width="190" x="490" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;input_buffer&lt;/b&gt;&lt;br&gt;8 × 32 b, saída paralela&lt;br&gt;loaded_dft / loaded_idft&lt;br&gt;x_bus, Zr_bus, Zi_bus (8×16 b)" vertex="1">
+          <mxGeometry height="100" width="210" x="730" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;ctrl_fsm&lt;/b&gt;&lt;br&gt;IDLE → WAITC → WAITF&lt;br&gt;dft_start / idft_start&lt;br&gt;buf_clear · fmt_start · sel_idft&lt;br&gt;entradas: loaded_*, ready, done, fmt_done" vertex="1">
+          <mxGeometry height="150" width="330" x="1230" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;clk&lt;/b&gt; 50 MHz&lt;br&gt;CLOCK_50" vertex="1">
+          <mxGeometry height="60" width="150" x="1620" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;rst_n&lt;/b&gt;&lt;br&gt;KEY0 (ativo baixo)" vertex="1">
+          <mxGeometry height="60" width="150" x="1620" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_10" edge="1" parent="1" source="ov_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_11" edge="1" parent="1" source="ov_4" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_5" value="byte">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_12" edge="1" parent="1" source="ov_5" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_6" value="word">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor=#c0793a;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;ADAPTADOR DE ENTRADA&lt;/b&gt;&lt;br&gt;(no top.v)&lt;br&gt;&lt;br&gt;16 b inteiro → Q17.14&lt;br&gt;{2×sinal, valor, 14&#39;d0}&lt;br&gt;= valor · 2&lt;sup&gt;14&lt;/sup&gt;&lt;br&gt;&lt;br&gt;8 elementos × 32 b&lt;br&gt;xq_bus, Zrq_bus, Ziq_bus" vertex="1">
+          <mxGeometry height="250" width="260" x="40" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9e8f5;strokeColor=#3a6ea5;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;dft8_core_q&lt;/b&gt; (IW = 32)&lt;br&gt;x_reg → fft8c (Im = 0) → xr_q/xi_q&lt;br&gt;latência 2 ciclos · sem normalização&lt;br&gt;saída Q17.14, ordem natural" vertex="1">
+          <mxGeometry height="130" width="330" x="400" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9e8f5;strokeColor=#3a6ea5;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;idft8_core_q&lt;/b&gt; (IW = 32)&lt;br&gt;zr/zi_reg → idft8 → z_q/res_q&lt;br&gt;latência 2 ciclos · ÷8 interno (&amp;gt;&amp;gt;&amp;gt;3)&lt;br&gt;entrada hermitiana, saída real Q17.14" vertex="1">
+          <mxGeometry height="130" width="330" x="400" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor=#c0793a;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;ADAPTADOR DE SAÍDA&lt;/b&gt;&lt;br&gt;(no top.v)&lt;br&gt;&lt;br&gt;Q17.14 → inteiro 16 b&lt;br&gt;(v + 8192) &amp;gt;&amp;gt;&amp;gt; 14&lt;br&gt;arredonda para o mais próximo&lt;br&gt;(único arredondamento do console)&lt;br&gt;&lt;br&gt;Xr_bus, Xi_bus, z_bus" vertex="1">
+          <mxGeometry height="250" width="260" x="830" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;result_formatter&lt;/b&gt;&lt;br&gt;32 b → ASCII hex minúsculo&lt;br&gt;DFT: 8 palavras · IDFT: 4&lt;br&gt;termina em \r\n" vertex="1">
+          <mxGeometry height="130" width="230" x="1190" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;uart_tx&lt;/b&gt;&lt;br&gt;115200 8N1" vertex="1">
+          <mxGeometry height="110" width="150" x="1490" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;TERMINAL (PC)&lt;/b&gt;&lt;br&gt;linha de resultado" vertex="1">
+          <mxGeometry height="110" width="150" x="1700" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_20" edge="1" parent="1" source="ov_6" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_13" value="x_bus / Zr_bus / Zi_bus (16 b)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="835" y="310" />
+              <mxPoint x="170" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ov_21" edge="1" parent="1" source="ov_13" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_14" value="xq_bus 256 b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_22" edge="1" parent="1" source="ov_13" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_15" value="Zrq/Ziq 256 b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_23" edge="1" parent="1" source="ov_14" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_16" value="Xr/Xi Q17.14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_24" edge="1" parent="1" source="ov_15" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_16" value="z Q17.14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_25" edge="1" parent="1" source="ov_16" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_17" value="16 b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_26" edge="1" parent="1" source="ov_17" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_18" value="chr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_27" edge="1" parent="1" source="ov_18" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ov_19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_28" edge="1" parent="1" source="ov_7" style="edgeStyle=none;html=1;rounded=0;strokeColor=#b38b00;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="ov_14" value="dft_start">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_29" edge="1" parent="1" source="ov_7" style="edgeStyle=none;html=1;rounded=0;strokeColor=#b38b00;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="ov_15" value="idft_start">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_30" edge="1" parent="1" source="ov_7" style="edgeStyle=none;html=1;rounded=0;strokeColor=#b38b00;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="ov_17" value="fmt_start">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_31" edge="1" parent="1" source="ov_7" style="edgeStyle=none;html=1;rounded=0;strokeColor=#b38b00;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="ov_6" value="buf_clear">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_32" edge="1" parent="1" source="ov_14" style="edgeStyle=none;html=1;rounded=0;strokeColor=#b38b00;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="ov_7" value="ready/done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=10;" value="&lt;b&gt;O que mudou em relação à versão anterior&lt;/b&gt;&lt;br&gt;• Núcleos Q17.14 (32 b), não mais inteiros de 16 b&lt;br&gt;• Sem registradores entre estágios: só entrada e saída&lt;br&gt;• Latência 2 ciclos, vazão 1 vetor / 2 ciclos&lt;br&gt;• Arredondamento (+8192)&amp;gt;&amp;gt;&amp;gt;14 só na saída" vertex="1">
+          <mxGeometry height="150" width="520" x="40" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=10;" value="&lt;b&gt;Estrutura interna (compartilhada)&lt;/b&gt;&lt;br&gt;• DFT e IDFT usam o mesmo fft8c (3 estágios × 4 bfly_c)&lt;br&gt;• IDFT: troca Re↔Im na entrada e na saída + &amp;gt;&amp;gt;&amp;gt;3&lt;br&gt;• Larguras: 32 → 33 → 34 → 36 b, corte final em 32 b&lt;br&gt;• Faixa: |X| ≤ 1024·2&lt;sup&gt;14&lt;/sup&gt; = 2&lt;sup&gt;24&lt;/sup&gt;; |Y| ≤ 3072·2&lt;sup&gt;14&lt;/sup&gt; &amp;lt; 2&lt;sup&gt;26&lt;/sup&gt;" vertex="1">
+          <mxGeometry height="150" width="520" x="600" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=10;" value="&lt;b&gt;LEDs e status&lt;/b&gt;&lt;br&gt;LEDR[0] = ctrl_busy (processando)&lt;br&gt;LEDR[1] = erro de comando/UART (~170 ms)&lt;br&gt;LEDR[2] = vetor carregado (loaded_dft | loaded_idft)&lt;br&gt;Um vetor novo fica no buffer até a FSM voltar a IDLE" vertex="1">
+          <mxGeometry height="150" width="520" x="1160" y="730" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="02 - DFT 8 pontos (Q17.14)" id="dft">
+    <mxGraphModel dx="1875" dy="1271" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dft_1" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;DFT-8 — dft8_core_q: FFT radix-2 DIT em Q17.14&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="1820" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_2" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="Entrada real (Im = 0) em Q17.14 • bit-reversa na entrada • saída em ordem natural • sem normalização • caminho combinacional entre x_reg e xr_q/xi_q" vertex="1">
+          <mxGeometry height="28" width="1820" x="40" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="322" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="322" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="322" y="382" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="322" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="322" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="322" y="682" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="322" y="782" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="322" y="882" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="762" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="762" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="762" y="382" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="762" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="762" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_16" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="762" y="682" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_17" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="762" y="782" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_18" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="762" y="882" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_19" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1202" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_20" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1202" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_21" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1202" y="382" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_22" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1202" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_23" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1202" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_24" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1202" y="682" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_25" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1202" y="782" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_26" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1202" y="882" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_27" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1642" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_28" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1642" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_29" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1642" y="382" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_30" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1642" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_31" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1642" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_32" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1642" y="682" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_33" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1642" y="782" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_34" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=15;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1642" y="882" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_35" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="x[0]·2¹⁴" vertex="1">
+          <mxGeometry height="28" width="120" x="200" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_36" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="X[0] (Q17.14)" vertex="1">
+          <mxGeometry height="28" width="150" x="1700" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_37" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="x[4]·2¹⁴" vertex="1">
+          <mxGeometry height="28" width="120" x="200" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_38" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="X[1] (Q17.14)" vertex="1">
+          <mxGeometry height="28" width="150" x="1700" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_39" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="x[2]·2¹⁴" vertex="1">
+          <mxGeometry height="28" width="120" x="200" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_40" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="X[2] (Q17.14)" vertex="1">
+          <mxGeometry height="28" width="150" x="1700" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_41" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="x[6]·2¹⁴" vertex="1">
+          <mxGeometry height="28" width="120" x="200" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_42" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="X[3] (Q17.14)" vertex="1">
+          <mxGeometry height="28" width="150" x="1700" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_43" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="x[1]·2¹⁴" vertex="1">
+          <mxGeometry height="28" width="120" x="200" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_44" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="X[4] (Q17.14)" vertex="1">
+          <mxGeometry height="28" width="150" x="1700" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_45" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="x[5]·2¹⁴" vertex="1">
+          <mxGeometry height="28" width="120" x="200" y="676" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_46" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="X[5] (Q17.14)" vertex="1">
+          <mxGeometry height="28" width="150" x="1700" y="676" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_47" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="x[3]·2¹⁴" vertex="1">
+          <mxGeometry height="28" width="120" x="200" y="776" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_48" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="X[6] (Q17.14)" vertex="1">
+          <mxGeometry height="28" width="150" x="1700" y="776" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_49" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="x[7]·2¹⁴" vertex="1">
+          <mxGeometry height="28" width="120" x="200" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_50" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="X[7] (Q17.14)" vertex="1">
+          <mxGeometry height="28" width="150" x="1700" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_51" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;x_reg → entrada&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="260" x="200" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_52" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;ESTÁGIO 1 · 33 b&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="260" x="640" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_53" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;ESTÁGIO 2 · 34 b&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="260" x="1080" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_54" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;ESTÁGIO 3 · 36 b&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="260" x="1520" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_55" edge="1" parent="1" source="dft_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_56" edge="1" parent="1" source="dft_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_57" edge="1" parent="1" source="dft_4" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_58" edge="1" parent="1" source="dft_4" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_11" value="W⁰ = 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_59" edge="1" parent="1" source="dft_5" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_60" edge="1" parent="1" source="dft_5" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_61" edge="1" parent="1" source="dft_6" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_62" edge="1" parent="1" source="dft_6" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_13" value="W⁰ = 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_63" edge="1" parent="1" source="dft_7" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_64" edge="1" parent="1" source="dft_7" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_65" edge="1" parent="1" source="dft_8" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_66" edge="1" parent="1" source="dft_8" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_15" value="W⁰ = 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_67" edge="1" parent="1" source="dft_9" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_68" edge="1" parent="1" source="dft_9" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_69" edge="1" parent="1" source="dft_10" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_70" edge="1" parent="1" source="dft_10" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_17" value="W⁰ = 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_71" edge="1" parent="1" source="dft_11" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_72" edge="1" parent="1" source="dft_11" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_73" edge="1" parent="1" source="dft_13" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_74" edge="1" parent="1" source="dft_13" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_19" value="W⁰ = 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_75" edge="1" parent="1" source="dft_12" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_20" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_76" edge="1" parent="1" source="dft_12" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_77" edge="1" parent="1" source="dft_14" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_78" edge="1" parent="1" source="dft_14" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_20" value="W² = −j">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_79" edge="1" parent="1" source="dft_15" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_23" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_80" edge="1" parent="1" source="dft_15" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_25" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_81" edge="1" parent="1" source="dft_17" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_25" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_82" edge="1" parent="1" source="dft_17" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_23" value="W⁰ = 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_83" edge="1" parent="1" source="dft_16" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_84" edge="1" parent="1" source="dft_16" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_85" edge="1" parent="1" source="dft_18" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_86" edge="1" parent="1" source="dft_18" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_24" value="W² = −j">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_87" edge="1" parent="1" source="dft_19" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_27" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_88" edge="1" parent="1" source="dft_19" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_31" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_89" edge="1" parent="1" source="dft_23" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_31" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_90" edge="1" parent="1" source="dft_23" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_27" value="W⁰ = 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_91" edge="1" parent="1" source="dft_20" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_28" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_92" edge="1" parent="1" source="dft_20" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_32" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_93" edge="1" parent="1" source="dft_24" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_32" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_94" edge="1" parent="1" source="dft_24" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_28" value="W¹">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_95" edge="1" parent="1" source="dft_21" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_29" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_96" edge="1" parent="1" source="dft_21" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_33" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_97" edge="1" parent="1" source="dft_25" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_33" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_98" edge="1" parent="1" source="dft_25" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_29" value="W² = −j">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_99" edge="1" parent="1" source="dft_22" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_30" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_100" edge="1" parent="1" source="dft_22" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_34" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_101" edge="1" parent="1" source="dft_26" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="dft_34" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_102" edge="1" parent="1" source="dft_26" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="dft_30" value="W³">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_103" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;horizontal=0;" value="&lt;b&gt;x_reg&lt;/b&gt;&lt;br&gt;8 × 32 b&lt;br&gt;captura no start" vertex="1">
+          <mxGeometry height="720" width="70" x="230" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_104" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;horizontal=0;" value="&lt;b&gt;xr_q / xi_q&lt;/b&gt;  captura no ciclo T1" vertex="1">
+          <mxGeometry height="720" width="60" x="1720" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_105" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;Sem registradores entre estágios&lt;/b&gt; — os 3 estágios formam um único caminho combinacional (x_reg → fft8c → xr_q/xi_q). Fmax limitado por esse caminho, que inclui, no estágio 3, a pré-soma + multiplicação por K + deslocamento das borboletas W¹/W³." vertex="1">
+          <mxGeometry height="60" width="1320" x="330" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_106" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=10;" value="&lt;b&gt;Larguras (IW = 32, sem overflow por construção)&lt;/b&gt;&lt;br&gt;entrada 32 b → estágio 1: 33 b → estágio 2: 34 b → estágio 3: 36 b&lt;br&gt;saída = 32 b menos significativos (os 4 bits altos são só sinal na faixa válida)" vertex="1">
+          <mxGeometry height="150" width="640" x="330" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="dft_107" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=10;" value="&lt;b&gt;Observações&lt;/b&gt;&lt;br&gt;• Im de entrada = 0: o sintetizador propaga a constante e simplifica o estágio 1&lt;br&gt;• Único arredondamento interno: floor no &amp;gt;&amp;gt;&amp;gt;14 de W¹ e W³&lt;br&gt;• Simetria hermitiana da saída: X[8−k] = conj(X[k])" vertex="1">
+          <mxGeometry height="150" width="640" x="1010" y="1010" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="03 - IDFT 8 pontos (Q17.14)" id="idft">
+    <mxGraphModel dx="1875" dy="1271" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="idft_1" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;IDFT-8 — idft8_core_q: mesma FFT com troca Re ↔ Im&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="1820" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_2" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="z[n] = (1/8) · swap( FFT( swap(Z) ) ), onde swap(a + jb) = b + ja. Não existem twiddles conjugados no hardware" vertex="1">
+          <mxGeometry height="28" width="1820" x="40" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;ENTRADA&lt;/b&gt;&lt;br&gt;Zr_bus, Zi_bus&lt;br&gt;8 × 32 b Q17.14&lt;br&gt;hermitiana" vertex="1">
+          <mxGeometry height="120" width="200" x="40" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;zr_reg / zi_reg&lt;/b&gt;&lt;br&gt;captura no start&lt;br&gt;(2 × 256 b)" vertex="1">
+          <mxGeometry height="120" width="200" x="290" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor=#c0793a;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;TROCA DE ENTRADA&lt;/b&gt;&lt;br&gt;xr ← Zi&lt;br&gt;xi ← Zr&lt;br&gt;(só fiação)" vertex="1">
+          <mxGeometry height="120" width="200" x="540" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9e8f5;strokeColor=#3a6ea5;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;fft8c (IW = 32)&lt;/b&gt;&lt;br&gt;mesmos 3 estágios × 4 bfly_c da DFT&lt;br&gt;twiddles diretos W⁰…W³&lt;br&gt;saída 36 b por componente" vertex="1">
+          <mxGeometry height="160" width="300" x="790" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;NORMALIZAÇÃO&lt;/b&gt;&lt;br&gt;fr, fi ← &amp;gt;&amp;gt;&amp;gt; 3 (÷8)&lt;br&gt;pega 32 b menos significativos" vertex="1">
+          <mxGeometry height="120" width="220" x="1140" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor=#c0793a;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;TROCA DE SAÍDA&lt;/b&gt;&lt;br&gt;z_bus ← fi_s&lt;br&gt;res_bus ← fr_s" vertex="1">
+          <mxGeometry height="120" width="200" x="1410" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;z_q / res_q&lt;/b&gt;&lt;br&gt;captura no T1&lt;br&gt;z = real Q17.14&lt;br&gt;res ≈ 0" vertex="1">
+          <mxGeometry height="120" width="200" x="1660" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_10" edge="1" parent="1" source="idft_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="idft_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_11" edge="1" parent="1" source="idft_4" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="idft_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_12" edge="1" parent="1" source="idft_5" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="idft_6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_13" edge="1" parent="1" source="idft_6" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="idft_7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_14" edge="1" parent="1" source="idft_7" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="idft_8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_15" edge="1" parent="1" source="idft_8" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="idft_9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=12;" value="&lt;b&gt;Por que a troca funciona&lt;/b&gt;&lt;br&gt;&lt;br&gt;Seja swap(a + jb) = b + ja = j·conj(a + jb).&lt;br&gt;FFT(swap(Z)) = j·FFT(conj Z), logo&lt;br&gt;swap(FFT(swap(Z))) = j·conj(j·FFT(conj Z)) = conj(FFT(conj Z)) = Σ Z[k]·e&lt;sup&gt;+j2πkn/8&lt;/sup&gt;.&lt;br&gt;&lt;br&gt;Isso é a IDFT sem o fator 1/8, usando só os twiddles diretos da FFT.&lt;br&gt;A normalização &amp;gt;&amp;gt;&amp;gt;3 completa a conta.&lt;br&gt;&lt;br&gt;Resultado: DFT e IDFT &lt;b&gt;compartilham o mesmo fft8c&lt;/b&gt; (parametrizado em IW)." vertex="1">
+          <mxGeometry height="270" width="820" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=12;" value="&lt;b&gt;Larguras e escala&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Entrada: |Y| ≤ 3072 → |Y·2¹⁴| &amp;lt; 2²⁶ (cabe em 32 b com folga)&lt;br&gt;• Interno: 32 → 33 → 34 → 36 b (sem truncar entre estágios)&lt;br&gt;• Normalização: &amp;gt;&amp;gt;&amp;gt;3 no fim, em 36 b, antes do corte para 32 b&lt;br&gt;• Saída ainda em Q17.14: inteiro final = (z + 8192) &amp;gt;&amp;gt;&amp;gt; 14, feito &lt;b&gt;fora&lt;/b&gt; do núcleo&lt;br&gt;• Resíduo res_bus ≈ 0 para entrada hermitiana (ruído de quantização de W¹/W³)&lt;br&gt;• Hermitiana na entrada: Z[0], Z[4] reais; Z[7..5] = conj(Z[1..3])" vertex="1">
+          <mxGeometry height="270" width="960" x="900" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;Controle (idêntico ao dft8_core_q)&lt;/b&gt;&lt;br&gt;start só aceito com ready = 1 · entradas capturadas no ciclo do start · latência 2 ciclos · done pulso de 1 ciclo · valid de done até o próximo start · ready volta a 1 no mesmo ciclo do done" vertex="1">
+          <mxGeometry height="150" width="1820" x="40" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="idft_19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;Fluxo interno da FFT&lt;/b&gt;: igual ao da página 02 (DIT, entrada em ordem bit-reversa, estágios W⁰ | W⁰,W² | W⁰,W¹,W²,W³). A única diferença visível é que aqui as quatro entradas imaginárias são dados reais e o estágio 1 não é simplificado." vertex="1">
+          <mxGeometry height="120" width="1820" x="40" y="880" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="04 - Borboleta bfly_c e twiddles (Q1.14)" id="bf">
+    <mxGraphModel dx="1875" dy="1271" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bf_1" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;BORBOLETA bfly_c E FATORES TWIDDLE — parâmetros IW, OW, TW&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="1820" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_2" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="X = A + W·B  ·  Y = A − W·B  ·  entrada IW bits, saída OW = IW+1 bits  ·  K = 11585 ≈ 0,7071·2¹⁴ (Q1.14)" vertex="1">
+          <mxGeometry height="28" width="1820" x="40" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="A = ar + j·ai&lt;br&gt;(IW bits)" vertex="1">
+          <mxGeometry height="60" width="170" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="B = br + j·bi&lt;br&gt;(IW bits)" vertex="1">
+          <mxGeometry height="60" width="170" x="40" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9e8f5;strokeColor=#3a6ea5;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=12;" value="&lt;b&gt;ROTACIONADOR T = W·B&lt;/b&gt; (escolhido por TW)&lt;br&gt;&lt;br&gt;TW=0: tr = br ; ti = bi (fios)&lt;br&gt;TW=2: tr = bi ; ti = −br (troca + sinal)&lt;br&gt;TW=1: tr = (br+bi)·K &amp;gt;&amp;gt;&amp;gt; 14&lt;br&gt;      ti = (bi−br)·K &amp;gt;&amp;gt;&amp;gt; 14&lt;br&gt;TW=3: tr = (bi−br)·K &amp;gt;&amp;gt;&amp;gt; 14&lt;br&gt;      ti = −(br+bi)·K &amp;gt;&amp;gt;&amp;gt; 14" vertex="1">
+          <mxGeometry height="230" width="420" x="330" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;SOMADOR REAL&lt;/b&gt;&lt;br&gt;xr = ar + tr" vertex="1">
+          <mxGeometry height="70" width="240" x="900" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;SOMADOR IMAG.&lt;/b&gt;&lt;br&gt;xi = ai + ti" vertex="1">
+          <mxGeometry height="70" width="240" x="900" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4cccc;strokeColor=#b04a4a;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;SUBTRATOR REAL&lt;/b&gt;&lt;br&gt;yr = ar − tr" vertex="1">
+          <mxGeometry height="70" width="240" x="900" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4cccc;strokeColor=#b04a4a;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;SUBTRATOR IMAG.&lt;/b&gt;&lt;br&gt;yi = ai − ti" vertex="1">
+          <mxGeometry height="70" width="240" x="900" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;SAÍDAS (OW bits)&lt;/b&gt;&lt;br&gt;X = xr + j·xi&lt;br&gt;Y = yr + j·yi" vertex="1">
+          <mxGeometry height="130" width="260" x="1300" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_11" edge="1" parent="1" source="bf_4" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="bf_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_12" edge="1" parent="1" source="bf_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="bf_6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bf_13" edge="1" parent="1" source="bf_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="bf_7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_14" edge="1" parent="1" source="bf_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="bf_8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_15" edge="1" parent="1" source="bf_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#a64b4b;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;dashed=1;" target="bf_9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_16" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="300" as="sourcePoint" />
+            <mxPoint x="900" y="175" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bf_17" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="300" as="sourcePoint" />
+            <mxPoint x="900" y="265" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bf_18" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="320" as="sourcePoint" />
+            <mxPoint x="900" y="375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bf_19" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="330" as="sourcePoint" />
+            <mxPoint x="900" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bf_20" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1140" y="175" as="sourcePoint" />
+            <mxPoint x="1300" y="325" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bf_21" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1140" y="265" as="sourcePoint" />
+            <mxPoint x="1300" y="325" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bf_22" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1140" y="375" as="sourcePoint" />
+            <mxPoint x="1300" y="325" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bf_23" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1140" y="465" as="sourcePoint" />
+            <mxPoint x="1300" y="325" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bf_24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=12;" value="&lt;b&gt;Hardware do rotacionador W¹ / W³ (Gauss com constantes)&lt;/b&gt;&lt;br&gt;&lt;br&gt;sab = br + bi  (IW+1 b)      sba = bi − br  (IW+1 b)&lt;br&gt;m_ab = sab · K   m_ba = sba · K   (IW+17 b, K = 16 b constante)&lt;br&gt;W¹: tr = m_ab &amp;gt;&amp;gt;&amp;gt; 14 , ti = m_ba &amp;gt;&amp;gt;&amp;gt; 14&lt;br&gt;W³: tr = m_ba &amp;gt;&amp;gt;&amp;gt; 14 , ti = −m_ab &amp;gt;&amp;gt;&amp;gt; 14&lt;br&gt;&lt;br&gt;• 2 multiplicadores reais por borboleta (os termos com c+d = 0 ou d−c = 0 somem)&lt;br&gt;• 2 pré-somadores&lt;br&gt;• Truncamento (floor) no &amp;gt;&amp;gt;&amp;gt; 14&lt;br&gt;• K ≈ 0,70709 (erro de 1,9·10⁻⁶ no twiddle)" vertex="1">
+          <mxGeometry height="300" width="820" x="40" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=12;" value="&lt;b&gt;Uso por estágio (IW = 32 → fft8c)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Estágio 1 (IW=32→33): 4 × TW=0 — só somas/subtrações&lt;br&gt;Estágio 2 (IW=33→34): 2 × TW=0 e 2 × TW=2 — sem multiplicador&lt;br&gt;Estágio 3 (IW=34→36): TW=0, 1, 2, 3 — 2 borboletas com multiplicação&lt;br&gt;&lt;br&gt;Multiplicadores: 4 reais (2 por W¹/W³) por fft8c, operandos de ~35 b × 16 b&lt;br&gt;→ DFT e IDFT juntos: 8 multiplicadores largos (se não forem compartilhados).&lt;br&gt;Conferir o consumo de blocos 18×18 no relatório do Quartus." vertex="1">
+          <mxGeometry height="300" width="960" x="900" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="bf_26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;TWIDDLES (usados pelos dois núcleos)&lt;/b&gt;&lt;br&gt;&lt;br&gt;W⁰ = 1   |   W¹ = 0,7071 − j0,7071   |   W² = −j   |   W³ = −0,7071 − j0,7071&lt;br&gt;Q1.14: 0,7071 → 11585 (0x2D41).   Para a IDFT &lt;b&gt;não há conjugados no hardware&lt;/b&gt;: a troca Re↔Im na entrada e na saída (página 03) produz o efeito dos fatores conjugados.&lt;br&gt;W²: troca de componentes + inversão de sinal (sem multiplicação).   W¹/W³: multiplicação por constante + deslocamento &amp;gt;&amp;gt;&amp;gt; 14." vertex="1">
+          <mxGeometry height="260" width="1820" x="40" y="920" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="05 - Controle, temporização e latência" id="ctl">
+    <mxGraphModel dx="2696" dy="1827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ctl_1" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;CONTROLE, TEMPORIZAÇÃO E LATÊNCIA&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="1820" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_2" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="FSM do sistema (ctrl_fsm) • protocolo start/ready/done/valid dos núcleos • latência do núcleo vs. tempo de transferência serial" vertex="1">
+          <mxGeometry height="28" width="1820" x="40" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;S_IDLE&lt;/b&gt;&lt;br&gt;espera vetor carregado&lt;br&gt;e núcleo ready" vertex="1">
+          <mxGeometry height="90" width="200" x="80" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;S_WAITC&lt;/b&gt;&lt;br&gt;espera done do núcleo&lt;br&gt;(sel_idft)" vertex="1">
+          <mxGeometry height="90" width="200" x="420" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;S_WAITF&lt;/b&gt;&lt;br&gt;espera fmt_done&lt;br&gt;(linha inteira enviada)" vertex="1">
+          <mxGeometry height="90" width="200" x="760" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_6" edge="1" parent="1" source="ctl_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ctl_4" value="loaded_* ∧ ready:&lt;br&gt;start + buf_clear">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_7" edge="1" parent="1" source="ctl_4" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ctl_5" value="done:&lt;br&gt;fmt_start">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_8" edge="1" parent="1" source="ctl_5" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="ctl_3" value="fmt_done">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="270" />
+              <mxPoint x="180" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=10;" value="Saídas registradas, pulsos de 1 ciclo. &lt;b&gt;busy = (st ≠ IDLE)&lt;/b&gt; → LEDR[0].&lt;br&gt;Um vetor novo recebido durante WAITC/WAITF fica no buffer até a FSM voltar a IDLE.&lt;br&gt;buf_clear no mesmo ciclo do start: o núcleo captura a entrada na mesma borda em que o buffer zera." vertex="1">
+          <mxGeometry height="110" width="820" x="1040" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_10" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;Protocolo do núcleo (dft8_core_q / idft8_core_q)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="900" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_11" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="ciclo 0" vertex="1">
+          <mxGeometry height="24" width="150" x="300" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_12" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#cccccc;strokeWidth=1;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="350" as="sourcePoint" />
+            <mxPoint x="300" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_13" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="ciclo 1" vertex="1">
+          <mxGeometry height="24" width="150" x="450" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_14" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#cccccc;strokeWidth=1;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="350" as="sourcePoint" />
+            <mxPoint x="450" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_15" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="ciclo 2" vertex="1">
+          <mxGeometry height="24" width="150" x="600" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_16" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#cccccc;strokeWidth=1;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="350" as="sourcePoint" />
+            <mxPoint x="600" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_17" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="ciclo 3" vertex="1">
+          <mxGeometry height="24" width="150" x="750" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_18" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#cccccc;strokeWidth=1;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="350" as="sourcePoint" />
+            <mxPoint x="750" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_19" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="ciclo 4" vertex="1">
+          <mxGeometry height="24" width="150" x="900" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_20" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#cccccc;strokeWidth=1;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="900" y="350" as="sourcePoint" />
+            <mxPoint x="900" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_21" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#cccccc;strokeWidth=1;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1050" y="350" as="sourcePoint" />
+            <mxPoint x="1050" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_22" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;clk&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="220" x="60" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_23" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=2;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="366" />
+              <mxPoint x="375" y="366" />
+              <mxPoint x="375" y="394" />
+              <mxPoint x="450" y="394" />
+              <mxPoint x="450" y="394" />
+              <mxPoint x="450" y="366" />
+              <mxPoint x="525" y="366" />
+              <mxPoint x="525" y="394" />
+              <mxPoint x="600" y="394" />
+              <mxPoint x="600" y="394" />
+              <mxPoint x="600" y="366" />
+              <mxPoint x="675" y="366" />
+              <mxPoint x="675" y="394" />
+              <mxPoint x="750" y="394" />
+              <mxPoint x="750" y="394" />
+              <mxPoint x="750" y="366" />
+              <mxPoint x="825" y="366" />
+              <mxPoint x="825" y="394" />
+              <mxPoint x="900" y="394" />
+              <mxPoint x="900" y="394" />
+              <mxPoint x="900" y="366" />
+              <mxPoint x="975" y="366" />
+              <mxPoint x="975" y="394" />
+            </Array>
+            <mxPoint x="300" y="394" as="sourcePoint" />
+            <mxPoint x="1050" y="394" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_24" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;start&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="220" x="60" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_25" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=2;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="436" />
+              <mxPoint x="450" y="464" />
+              <mxPoint x="600" y="464" />
+              <mxPoint x="600" y="464" />
+              <mxPoint x="750" y="464" />
+              <mxPoint x="750" y="464" />
+              <mxPoint x="900" y="464" />
+              <mxPoint x="900" y="464" />
+            </Array>
+            <mxPoint x="300" y="436" as="sourcePoint" />
+            <mxPoint x="1050" y="464" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_26" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;ready&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="220" x="60" y="506" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_27" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=2;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="506" />
+              <mxPoint x="450" y="534" />
+              <mxPoint x="600" y="534" />
+              <mxPoint x="600" y="506" />
+              <mxPoint x="750" y="506" />
+              <mxPoint x="750" y="506" />
+              <mxPoint x="900" y="506" />
+              <mxPoint x="900" y="506" />
+            </Array>
+            <mxPoint x="300" y="506" as="sourcePoint" />
+            <mxPoint x="1050" y="506" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_28" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;busy&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="220" x="60" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_29" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=2;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="604" />
+              <mxPoint x="450" y="576" />
+              <mxPoint x="600" y="576" />
+              <mxPoint x="600" y="604" />
+              <mxPoint x="750" y="604" />
+              <mxPoint x="750" y="604" />
+              <mxPoint x="900" y="604" />
+              <mxPoint x="900" y="604" />
+            </Array>
+            <mxPoint x="300" y="604" as="sourcePoint" />
+            <mxPoint x="1050" y="604" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_30" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;done&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="220" x="60" y="646" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_31" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=2;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="674" />
+              <mxPoint x="450" y="674" />
+              <mxPoint x="600" y="674" />
+              <mxPoint x="600" y="646" />
+              <mxPoint x="750" y="646" />
+              <mxPoint x="750" y="674" />
+              <mxPoint x="900" y="674" />
+              <mxPoint x="900" y="674" />
+            </Array>
+            <mxPoint x="300" y="674" as="sourcePoint" />
+            <mxPoint x="1050" y="674" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_32" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;valid&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="220" x="60" y="716" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_33" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#2d5f93;strokeWidth=2;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="744" />
+              <mxPoint x="450" y="744" />
+              <mxPoint x="600" y="744" />
+              <mxPoint x="600" y="716" />
+              <mxPoint x="750" y="716" />
+              <mxPoint x="750" y="716" />
+              <mxPoint x="900" y="716" />
+              <mxPoint x="900" y="716" />
+            </Array>
+            <mxPoint x="300" y="744" as="sourcePoint" />
+            <mxPoint x="1050" y="716" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_34" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=none;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="350" as="sourcePoint" />
+            <mxPoint x="450" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctl_35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="T0: captura x_reg" vertex="1">
+          <mxGeometry height="26" width="120" x="390" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="T1: captura saídas" vertex="1">
+          <mxGeometry height="30" width="150" x="540" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_37" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=10;" value="&lt;b&gt;Latência = 2 ciclos&lt;/b&gt;&lt;br&gt;• start aceito (ready = 1) → entradas capturadas na borda T0; busy = 1, ready = 0&lt;br&gt;• borda T1: saídas registradas; busy = 0, ready = 1&lt;br&gt;• ciclo seguinte a T1: done = 1 (pulso) e valid = 1 até o próximo start&lt;br&gt;• vazão máxima: 1 vetor a cada 2 ciclos (não 1 por ciclo)" vertex="1">
+          <mxGeometry height="200" width="900" x="960" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_38" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=10;" value="&lt;b&gt;Tempo de processamento × tempo de transferência (50 MHz, 115200 baud)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Núcleo: 2 ciclos = 40 ns (DFT ou IDFT)&lt;br&gt;Caractere UART: 10 bits / 115200 = 86,8 µs&lt;br&gt;Linha de saída DFT: 8 palavras · 9 chars + \n = 73 chars ≈ 6,3 ms&lt;br&gt;Linha de saída IDFT: 4 palavras · 9 chars + \n = 37 chars ≈ 3,2 ms&lt;br&gt;Linha de entrada DFT: ≈ 20 chars ≈ 1,7 ms · IDFT: ≈ 74 chars ≈ 6,4 ms&lt;br&gt;→ a serial domina por ~5 ordens de grandeza; reportar separado do núcleo." vertex="1">
+          <mxGeometry height="250" width="900" x="960" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="ctl_39" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;Fmax e latência futura&lt;/b&gt;&lt;br&gt;O caminho x_reg → fft8c → saída registrada é combinacional e inclui multiplicações largas no estágio 3 (32+4 b × 16 b). Se não fechar timing em 50 MHz, inserir registradores entre estágios: a latência sobe para 3–4 ciclos, mas o protocolo start/ready/done/valid não muda. Fmax e recursos ainda precisam ser medidos no Quartus." vertex="1">
+          <mxGeometry height="150" width="1820" x="40" y="860" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="06 - Integração com Projeto 1 (convolução)" id="int">
+    <mxGraphModel dx="1875" dy="1271" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="int_1" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#111111;" value="&lt;b&gt;INTEGRAÇÃO COM O PROJETO 1 — convolução pelo teorema (h = [1, 2, 2, 1])&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="1820" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="int_2" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#555555;" value="y = IDFT8( DFT8(xp) · H ) com núcleos em Q17.14; Y mantém bits fracionários e só o resultado final é arredondado" vertex="1">
+          <mxGeometry height="28" width="1820" x="40" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="int_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#6b8e23;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;x[0..3]&lt;/b&gt;&lt;br&gt;4 × 8 b com sinal&lt;br&gt;+ 4 zeros" vertex="1">
+          <mxGeometry height="110" width="190" x="40" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="int_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor=#c0793a;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;x · 2¹⁴&lt;/b&gt;&lt;br&gt;8 × 32 b&lt;br&gt;(Im = 0)" vertex="1">
+          <mxGeometry height="110" width="190" x="280" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="int_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9e8f5;strokeColor=#3a6ea5;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;dft8_core_q&lt;/b&gt;&lt;br&gt;start / ready / done&lt;br&gt;X[k] Q17.14" vertex="1">
+          <mxGeometry height="130" width="210" x="520" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="int_6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9ddf3;strokeColor=#7a4fa3;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;MULT. COMPLEXA × H[k]&lt;/b&gt;&lt;br&gt;H[k] constante Q.14&lt;br&gt;(ac − bd) + j(ad + bc)&lt;br&gt;Projeto 1" vertex="1">
+          <mxGeometry height="130" width="250" x="790" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="int_7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#356aa0;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;H[k] = DFT8([1,2,2,1,0,0,0,0])&lt;/b&gt;&lt;br&gt;quantizado em Q.14&lt;br&gt;pré-calculado em Python" vertex="1">
+          <mxGeometry height="100" width="250" x="790" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="int_8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor=#c0793a;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;SIMETRIA HERMITIANA&lt;/b&gt;&lt;br&gt;calcula Y[0..4]&lt;br&gt;Y[0], Y[4] reais&lt;br&gt;Y[5..7] = conj(Y[3..1])" vertex="1">
+          <mxGeometry height="130" width="230" x="1090" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="int_9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9e8f5;strokeColor=#3a6ea5;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;idft8_core_q&lt;/b&gt;&lt;br&gt;÷8 interno&lt;br&gt;z[n] Q17.14" vertex="1">
+          <mxGeometry height="130" width="210" x="1370" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="int_10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b38b00;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;ARREDONDA&lt;/b&gt;&lt;br&gt;(z + 8192) &amp;gt;&amp;gt;&amp;gt; 14&lt;br&gt;depois 8 b: wrap, saturação&lt;br&gt;ou |x| ≤ 21 (a decidir)" vertex="1">
+          <mxGeometry height="130" width="230" x="1630" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="int_11" edge="1" parent="1" source="int_3" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="int_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="int_12" edge="1" parent="1" source="int_4" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="int_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="int_13" edge="1" parent="1" source="int_5" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="int_6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="int_14" edge="1" parent="1" source="int_6" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="int_8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="int_15" edge="1" parent="1" source="int_8" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="int_9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="int_16" edge="1" parent="1" source="int_9" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="int_10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="int_17" edge="1" parent="1" source="int_7" style="edgeStyle=none;html=1;rounded=0;strokeColor=#3d4852;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=15;labelBackgroundColor=#ffffff;" target="int_6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="int_18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=12;" value="&lt;b&gt;Por que Q17.14 resolve a decisão 2 da interface&lt;/b&gt;&lt;br&gt;&lt;br&gt;Antes: Y[k] arredondado para inteiro de 16 b → erro acumulado na IDFT.&lt;br&gt;Agora: Y[k] em Q17.14 (32 b), 14 bits fracionários na entrada da IDFT; o único arredondamento é o final.&lt;br&gt;&lt;br&gt;tb_conv_q14 (500 vetores aleatórios + casos diretos) compara o caminho 16 b com o Q17.14 contra a convolução exata.&lt;br&gt;Critério de aprovação: erro máximo 0 LSB e erro antes de arredondar &amp;lt; 0,25 LSB." vertex="1">
+          <mxGeometry height="300" width="880" x="40" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="int_19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#52606d;strokeWidth=1.5;fontSize=15;align=center;verticalAlign=middle;align=left;spacingLeft=12;" value="&lt;b&gt;Pontos a documentar no relatório&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Faixa: |X| ≤ 1024 (≤ 512 com 4 amostras), |Y| ≤ 3072; em Q17.14 cabem em 32 b com folga&lt;br&gt;• y[0..6] = convolução, y[7] = resíduo (idealmente 0)&lt;br&gt;• Conversão final para 8 b: y chega a ≈ ±768, não cabe em 8 b — mesma convenção nas duas etapas&lt;br&gt;• Latência total ≈ 2 (DFT) + ciclos da multiplicação + 2 (IDFT)&lt;br&gt;• Não há conjugados na IDFT: troca Re↔Im (página 03)" vertex="1">
+          <mxGeometry height="300" width="900" x="960" y="500" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
