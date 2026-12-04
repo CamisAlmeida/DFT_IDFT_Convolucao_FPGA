@@ -4,531 +4,55 @@
 			"name" : "Top",
 			"pins" : [
 				{
-					"name" : "xr[0]",
+					"name" : "LEDR[0]",
 					"strict" : false
 				},
 				{
-					"name" : "xr[1]",
+					"name" : "LEDR[1]",
 					"strict" : false
 				},
 				{
-					"name" : "xr[2]",
+					"name" : "LEDR[2]",
 					"strict" : false
 				},
 				{
-					"name" : "xr[3]",
+					"name" : "LEDR[6]",
 					"strict" : false
 				},
 				{
-					"name" : "xr[4]",
+					"name" : "LEDR[7]",
 					"strict" : false
 				},
 				{
-					"name" : "xr[5]",
+					"name" : "LEDR[8]",
 					"strict" : false
 				},
 				{
-					"name" : "xr[6]",
+					"name" : "LEDR[9]",
 					"strict" : false
 				},
 				{
-					"name" : "xr[7]",
+					"name" : "KEY[0]",
 					"strict" : false
 				},
 				{
-					"name" : "xr[8]",
+					"name" : "MAX10_CLK1_50",
 					"strict" : false
 				},
 				{
-					"name" : "xr[9]",
+					"name" : "altera_reserved_tms",
 					"strict" : false
 				},
 				{
-					"name" : "xr[10]",
+					"name" : "altera_reserved_tck",
 					"strict" : false
 				},
 				{
-					"name" : "xr[11]",
+					"name" : "altera_reserved_tdi",
 					"strict" : false
 				},
 				{
-					"name" : "xr[12]",
-					"strict" : false
-				},
-				{
-					"name" : "xr[13]",
-					"strict" : false
-				},
-				{
-					"name" : "xr[14]",
-					"strict" : false
-				},
-				{
-					"name" : "xr[15]",
-					"strict" : false
-				},
-				{
-					"name" : "xr[16]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[0]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[1]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[2]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[3]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[4]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[5]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[6]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[7]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[8]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[9]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[10]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[11]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[12]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[13]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[14]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[15]",
-					"strict" : false
-				},
-				{
-					"name" : "xi[16]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[0]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[1]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[2]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[3]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[4]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[5]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[6]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[7]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[8]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[9]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[10]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[11]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[12]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[13]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[14]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[15]",
-					"strict" : false
-				},
-				{
-					"name" : "yr[16]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[0]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[1]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[2]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[3]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[4]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[5]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[6]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[7]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[8]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[9]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[10]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[11]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[12]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[13]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[14]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[15]",
-					"strict" : false
-				},
-				{
-					"name" : "yi[16]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[5]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[7]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[6]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[4]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[3]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[2]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[0]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[1]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[12]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[13]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[9]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[10]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[8]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[11]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[0]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[14]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[1]",
-					"strict" : false
-				},
-				{
-					"name" : "bi[15]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[2]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[3]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[4]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[5]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[6]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[7]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[8]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[9]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[10]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[11]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[12]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[13]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[14]",
-					"strict" : false
-				},
-				{
-					"name" : "ar[15]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[0]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[1]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[2]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[3]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[4]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[5]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[6]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[7]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[8]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[9]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[10]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[11]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[12]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[13]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[14]",
-					"strict" : false
-				},
-				{
-					"name" : "ai[15]",
-					"strict" : false
-				},
-				{
-					"name" : "br[0]",
-					"strict" : false
-				},
-				{
-					"name" : "br[1]",
-					"strict" : false
-				},
-				{
-					"name" : "br[2]",
-					"strict" : false
-				},
-				{
-					"name" : "br[3]",
-					"strict" : false
-				},
-				{
-					"name" : "br[4]",
-					"strict" : false
-				},
-				{
-					"name" : "br[5]",
-					"strict" : false
-				},
-				{
-					"name" : "br[6]",
-					"strict" : false
-				},
-				{
-					"name" : "br[7]",
-					"strict" : false
-				},
-				{
-					"name" : "br[8]",
-					"strict" : false
-				},
-				{
-					"name" : "br[9]",
-					"strict" : false
-				},
-				{
-					"name" : "br[10]",
-					"strict" : false
-				},
-				{
-					"name" : "br[11]",
-					"strict" : false
-				},
-				{
-					"name" : "br[12]",
-					"strict" : false
-				},
-				{
-					"name" : "br[13]",
-					"strict" : false
-				},
-				{
-					"name" : "br[14]",
-					"strict" : false
-				},
-				{
-					"name" : "br[15]",
+					"name" : "altera_reserved_tdo",
 					"strict" : false
 				}
 			]

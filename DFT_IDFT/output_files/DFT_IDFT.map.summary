@@ -1,16 +1,16 @@
-Analysis & Synthesis Status : Successful - Wed Dec  2 20:10:51 2026
+Analysis & Synthesis Status : Successful - Fri Dec  4 12:19:30 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : DFT_IDFT
-Top-level Entity Name : butterflyW3
+Top-level Entity Name : top_jtag
 Family : MAX 10
-Total logic elements : 237
-    Total combinational functions : 237
-    Dedicated logic registers : 0
-Total registers : 0
-Total pins : 132
+Total logic elements : 3,793
+    Total combinational functions : 2,649
+    Dedicated logic registers : 2,150
+Total registers : 2150
+Total pins : 13
 Total virtual pins : 0
 Total memory bits : 0
-Embedded Multiplier 9-bit elements : 2
+Embedded Multiplier 9-bit elements : 24
 Total PLLs : 0
 UFM blocks : 0
 ADC blocks : 0
