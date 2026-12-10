@@ -1,4 +1,3 @@
-
 module convolucao_fft_top (
     input  wire        clk,
     input  wire        rst,
