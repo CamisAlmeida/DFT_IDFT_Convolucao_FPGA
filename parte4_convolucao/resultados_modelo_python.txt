@@ -1,0 +1,22 @@
+H[k] quantizado em Q3.14 (18 bits):
+H[0] = (  98304,       0)
+H[1] = (  27969,  -67524)
+H[2] = ( -16384,  -16384)
+H[3] = (   4799,   -1988)
+H[4] = (      0,       0)
+H[5] = (   4799,    1988)
+H[6] = ( -16384,   16384)
+H[7] = (  27969,   67524)
+
+Comparacao do modelo bit-exato com numpy.convolve:
+nulo               obtido=[0, 0, 0, 0, 0, 0, 0] referencia=[0, 0, 0, 0, 0, 0, 0] erro_max=0 y7=0
+impulso            obtido=[1, 2, 2, 1, 0, 0, 0] referencia=[1, 2, 2, 1, 0, 0, 0] erro_max=0 y7=0
+positivo_limite    obtido=[127, 381, 635, 762, 635, 381, 127] referencia=[127, 381, 635, 762, 635, 381, 127] erro_max=0 y7=0
+negativo_limite    obtido=[-128, -384, -640, -768, -640, -384, -128] referencia=[-128, -384, -640, -768, -640, -384, -128] erro_max=0 y7=0
+misto              obtido=[0, 4, 9, 16, 17, 11, 4] referencia=[1, 4, 9, 15, 16, 11, 4] erro_max=1 y7=-1
+alternado          obtido=[127, 126, 125, -3, -130, -129, -128] referencia=[127, 126, 125, -3, -130, -129, -128] erro_max=0 y7=0
+
+Teste aleatorio (10000 vetores):
+Erro absoluto maximo nas sete amostras: 1
+Modulo maximo da oitava amostra: 1
+Residuo imaginario maximo (unidades inteiras): 0.53033447265625

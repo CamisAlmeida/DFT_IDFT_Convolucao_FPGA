@@ -1,0 +1,636 @@
+m255
+K4
+z2
+Z0 !s12c _opt
+Z1 !s99 nomlopt
+R0
+R1
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z2 d/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/parte4_convolucao
+T_opt
+!i145 1
+!i144 0
+!s110 1796903500
+VF]9<zNdH@8>nlzGD67]nj0
+04 21 4 work tb_convolucao_fft_top fast 0
+=1-ec4c8ce76927-6b1a924c-ab217-2892
+R1
+!s12f OEM100
+!s12b OEM100
+!s124 OEM10U32 
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work +acc
+Z3 tCvgOpt 0
+n@_opt
+OL;O;2025.2;82
+vbfly_c
+Z4 2/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/bfly_c.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW0.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW1.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW2.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW3.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmd_parser.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW1.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW3.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmul_Gauss.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/ctrl_fsm.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core_q.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8c.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core_q.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/input_buffer.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/result_formatter.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top_jtag.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_rx.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_tx.v
+Z5 !s110 1796903496
+!i10b 1
+!s100 TJmAQjbFb]5d@97`m6dIN2
+I1YznB4[oj6kj?UdlnEZY`2
+R2
+Z6 w1796671902
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/bfly_c.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/bfly_c.v
+!i122 29
+L0 7 47
+Z7 VDg1SIo80bB@j0V0VzS_@n1
+Z8 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z9 !s108 1796903496.000000
+Z10 !s107 /home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_tx.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_rx.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top_jtag.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/result_formatter.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/input_buffer.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core_q.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8c.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core_q.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/ctrl_fsm.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmul_Gauss.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW3.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW1.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmd_parser.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW3.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW2.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW1.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW0.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/bfly_c.v|
+Z11 !s90 -reportprogress|300|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/bfly_c.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW0.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW1.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW2.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW3.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmd_parser.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW1.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW3.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmul_Gauss.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/ctrl_fsm.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core_q.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8c.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core_q.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/input_buffer.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/result_formatter.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top_jtag.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_rx.v|/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_tx.v|
+!i113 0
+Z12 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R3
+vbutterflyW0
+R4
+R5
+!i10b 1
+!s100 4cgY7IlM@SHVM57Jj^YJc3
+I7cDWR1:3L8Vk7G6WGjZ9V2
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW0.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW0.v
+!i122 29
+L0 22 14
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+nbutterfly@w0
+vbutterflyW1
+R4
+R5
+!i10b 1
+!s100 kP]M2lVBC0E_[PJlBDb:30
+I8TE?4LgChMj:18`kRjUEg0
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW1.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW1.v
+!i122 29
+Z13 L0 24 20
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+nbutterfly@w1
+vbutterflyW2
+R4
+R5
+!i10b 1
+!s100 PfkHRD`<_;<01`hM`k11J2
+IU6m4aaJCXR=2mRfXZRCOW3
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW2.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW2.v
+!i122 29
+L0 18 14
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+nbutterfly@w2
+vbutterflyW3
+R4
+R5
+!i10b 1
+!s100 OAhWA3NfaS70@VDEc6l@V0
+IoC0nheQ9517U^f]6<j5Sf1
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW3.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/butterflyW3.v
+!i122 29
+R13
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+nbutterfly@w3
+vcmd_parser
+R4
+R5
+!i10b 1
+!s100 il?h9:JHi9>9RBTHf:36n3
+I6ffAW;DKfEZB][lKbI1l21
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmd_parser.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmd_parser.v
+!i122 29
+L0 29 100
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vcmul_Gauss
+R4
+R5
+!i10b 1
+!s100 JVA4fKmL?FghEbhC9O9od2
+IfCNXcQe4Y5cjFCeNLJ^TY0
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmul_Gauss.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmul_Gauss.v
+!i122 29
+L0 20 27
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+ncmul_@gauss
+vcmulW1
+R4
+R5
+!i10b 1
+!s100 nHI?@aeacD3M1cOa<WCFf1
+IXH:HGB_4dgP]J9lnCg0J_2
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW1.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW1.v
+!i122 29
+L0 25 37
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+ncmul@w1
+vcmulW3
+R4
+R5
+!i10b 1
+!s100 ^UVeo=jgSNhozR@mHUoX]3
+IfR9i>zVYbgHOA>l8K3Nf]2
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW3.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/cmulW3.v
+!i122 29
+L0 25 36
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+ncmul@w3
+vcomplex_multiplier_q14
+2complex_multiplier_q14.v
+R5
+!i10b 1
+!s100 UGVbm4ocW>8=MiT;EC4]72
+ImY;^UZ=KhIJFd6LS95JoR3
+R2
+w1796898566
+8complex_multiplier_q14.v
+Fcomplex_multiplier_q14.v
+!i122 30
+L0 7 32
+R7
+R8
+r1
+!s85 0
+31
+R9
+!s107 complex_multiplier_q14.v|
+!s90 -reportprogress|300|complex_multiplier_q14.v|
+!i113 0
+R12
+R3
+vconvolucao_fft_top
+2convolucao_fft_top.v
+R5
+!i10b 1
+!s100 3XCk6X4DK3]9F0HXYC1Fb2
+IF[BJWXI_fRVN]ViWohom70
+R2
+w1796900801
+8convolucao_fft_top.v
+Fconvolucao_fft_top.v
+!i122 31
+L0 6 257
+R7
+R8
+r1
+!s85 0
+31
+R9
+!s107 convolucao_fft_top.v|
+!s90 -reportprogress|300|convolucao_fft_top.v|
+!i113 0
+R12
+R3
+vctrl_fsm
+R4
+R5
+!i10b 1
+!s100 R8j3mcDgHLFMeUn4FCZMS0
+IjZbX]649b[]kgYZXC^9fR2
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/ctrl_fsm.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/ctrl_fsm.v
+!i122 29
+L0 15 53
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vdft8_core
+R4
+R5
+!i10b 1
+!s100 ;]8YdU<PKEECP^U0H_@781
+Ii`8hhWSEUg2EVjV2WU_0W1
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core.v
+!i122 29
+L0 24 55
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vdft8_core_q
+R4
+R5
+!i10b 1
+!s100 [kV@6OcY_5VM=fiffIhOe1
+IgSamYa_<fi86i3c69z<[E0
+R2
+Z14 w1796672141
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core_q.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/dft8_core_q.v
+!i122 29
+L0 22 58
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vfft8
+R4
+R5
+!i10b 1
+!s100 2E2@92jGgee^G39QDD0ea3
+IhX8Lil0cIKlDPFS^0]ZVL0
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8.v
+!i122 29
+L0 17 80
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vfft8c
+R4
+R5
+!i10b 1
+!s100 S?Lm3XZg2lM>S1]ao42bY2
+IlG5QVDMNon7Na=TZ2g^LG3
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8c.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/fft8c.v
+!i122 29
+L0 14 60
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vidft8
+R4
+R5
+!i10b 1
+!s100 F>Qeo;8TfIBZTlKIo2ViZ0
+IzZCQ6cj8HCVWBQLPN_Z@51
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8.v
+!i122 29
+L0 6 28
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vidft8_core
+R4
+R5
+!i10b 1
+!s100 ETGfgZLn6edjJ063Edz;T0
+Ic?;4j3PYcMTADF28@G@lH3
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core.v
+!i122 29
+L0 23 47
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vidft8_core_q
+R4
+R5
+!i10b 1
+!s100 c[nR?7^G]GgJARG=C@^d]0
+IfzzjK432:F>zPRPL4RV=a1
+R2
+R14
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core_q.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/idft8_core_q.v
+!i122 29
+L0 18 48
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vinput_buffer
+R4
+R5
+!i10b 1
+!s100 =XQd_V>Y_LhZdm6K<Y3kL3
+IG2]TTd1ebmNT3_e`V0Mmf0
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/input_buffer.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/input_buffer.v
+!i122 29
+L0 23 45
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vresult_formatter
+R4
+R5
+!i10b 1
+!s100 zaRf`YMce1bKA<`:[6djI2
+Id02hfT<S43z=lZCe8WmVO2
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/result_formatter.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/result_formatter.v
+!i122 29
+L0 17 69
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vtb_convolucao_fft_top
+2tb_convolucao_fft_top.v
+R5
+!i10b 1
+!s100 GcP@@5Y>@if7=Q1kI4B0Q3
+I2IgA^a7FCFL3NZkSD;QU=0
+R2
+w1796903491
+8tb_convolucao_fft_top.v
+Ftb_convolucao_fft_top.v
+!i122 32
+L0 3 229
+R7
+R8
+r1
+!s85 0
+31
+R9
+!s107 tb_convolucao_fft_top.v|
+!s90 -reportprogress|300|tb_convolucao_fft_top.v|
+!i113 0
+R12
+R3
+vtop
+R4
+R5
+!i10b 1
+!s100 O4JYNBgS<mj;3Ai_[G?im0
+I[]LX?E4Mz]JNC?4K0DfGe0
+R2
+R14
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top.v
+!i122 29
+L0 25 110
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vtop_jtag
+R4
+R5
+!i10b 1
+!s100 Rh?l8[@Zb`VWhSAVVDcc30
+IOP:2f__WFWB@RdNJ:28k61
+R2
+R14
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top_jtag.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/top_jtag.v
+!i122 29
+L0 40 179
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vuart_rx
+R4
+R5
+!i10b 1
+!s100 >YY3RO_Zi_V7J@c]Pzb043
+I;L5>XPOzF6^W^ITf>Kk<m0
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_rx.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_rx.v
+!i122 29
+L0 17 74
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
+vuart_tx
+R4
+R5
+!i10b 1
+!s100 7WE1=VjWG]J[OAVNj4=fZ2
+I_hXZ6Jd=ne[VCmf[4nWhd2
+R2
+R6
+8/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_tx.v
+F/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/DFT_IDFT/uart_tx.v
+!i122 29
+L0 13 48
+R7
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 0
+R12
+R3
