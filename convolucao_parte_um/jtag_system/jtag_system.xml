@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.12.15.17:03:52"
+ date="2026.12.15.17:58:09"
  outputDirectory="/home/luizpereirasilva/Faculdade/ArquiteturaNC/Projeto-2va/convolucao_parte_um/jtag_system/">
  <perimeter>
   <parameter
@@ -127,13 +127,13 @@
  </perimeter>
  <entity
    path=""
-   parameterizationKey="jtag_system:1.0:AUTO_CLK_CLOCK_DOMAIN=-1,AUTO_CLK_CLOCK_RATE=-1,AUTO_CLK_RESET_DOMAIN=-1,AUTO_DEVICE=10M50DAF484C7G,AUTO_DEVICE_FAMILY=MAX 10,AUTO_DEVICE_SPEEDGRADE=7,AUTO_GENERATION_ID=1797365031,AUTO_UNIQUE_ID=(clock_source:25.1:clockFrequency=50000000,clockFrequencyKnown=true,inputClockFrequency=0,resetSynchronousEdges=NONE)(altera_avalon_jtag_uart:25.1:FIFO_WIDTH=8,HEX_READ_DEPTH_STR=64,HEX_WRITE_DEPTH_STR=64,RD_WIDTHU=6,WR_WIDTHU=6,allowMultipleConnections=false,avalonSpec=2.0,clkFreq=50000000,enableInteractiveInput=false,enableInteractiveOutput=false,hubInstanceID=0,legacySignalAllow=false,printingMethod=false,readBufferDepth=64,readIRQThreshold=8,read_le=ON,simInputCharacterStream=,simInteractiveOptions=NO_INTERACTIVE_WINDOWS,useRegistersForReadBuffer=false,useRegistersForWriteBuffer=false,useRelativePathForSimFile=false,writeBufferDepth=64,writeIRQThreshold=8,write_le=ON)(clock:25.1:)(reset:25.1:)"
+   parameterizationKey="jtag_system:1.0:AUTO_CLK_CLOCK_DOMAIN=-1,AUTO_CLK_CLOCK_RATE=-1,AUTO_CLK_RESET_DOMAIN=-1,AUTO_DEVICE=10M50DAF484C7G,AUTO_DEVICE_FAMILY=MAX 10,AUTO_DEVICE_SPEEDGRADE=7,AUTO_GENERATION_ID=1797368289,AUTO_UNIQUE_ID=(clock_source:25.1:clockFrequency=50000000,clockFrequencyKnown=true,inputClockFrequency=0,resetSynchronousEdges=NONE)(altera_avalon_jtag_uart:25.1:FIFO_WIDTH=8,HEX_READ_DEPTH_STR=64,HEX_WRITE_DEPTH_STR=64,RD_WIDTHU=6,WR_WIDTHU=6,allowMultipleConnections=false,avalonSpec=2.0,clkFreq=50000000,enableInteractiveInput=false,enableInteractiveOutput=false,hubInstanceID=0,legacySignalAllow=false,printingMethod=false,readBufferDepth=64,readIRQThreshold=8,read_le=ON,simInputCharacterStream=,simInteractiveOptions=NO_INTERACTIVE_WINDOWS,useRegistersForReadBuffer=false,useRegistersForWriteBuffer=false,useRelativePathForSimFile=false,writeBufferDepth=64,writeIRQThreshold=8,write_le=ON)(clock:25.1:)(reset:25.1:)"
    instancePathKey="jtag_system"
    kind="jtag_system"
    version="1.0"
    name="jtag_system">
   <parameter name="AUTO_CLK_CLOCK_RATE" value="-1" />
-  <parameter name="AUTO_GENERATION_ID" value="1797365031" />
+  <parameter name="AUTO_GENERATION_ID" value="1797368289" />
   <parameter name="AUTO_DEVICE" value="10M50DAF484C7G" />
   <parameter name="AUTO_DEVICE_FAMILY" value="MAX 10" />
   <parameter name="AUTO_CLK_RESET_DOMAIN" value="-1" />

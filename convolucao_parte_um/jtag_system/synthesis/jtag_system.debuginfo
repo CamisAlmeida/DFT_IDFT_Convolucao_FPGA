@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="jtag_system" kind="system" version="25.1" fabric="QSYS">
  <!-- Format version 25.1 1129 (Future versions may contain additional information.) -->
- <!-- 2026.12.15.17:03:52 -->
+ <!-- 2026.12.15.17:58:09 -->
  <!-- A collection of modules and connections -->
  <parameter name="clockCrossingAdapter">
   <type>com.altera.sopcmodel.ensemble.EClockAdapter</type>
@@ -53,7 +53,7 @@
  </parameter>
  <parameter name="generationId">
   <type>int</type>
-  <value>1797365031</value>
+  <value>1797368289</value>
   <derived>false</derived>
   <enabled>true</enabled>
   <visible>true</visible>
@@ -1872,5 +1872,5 @@ parameters are a RESULT of the module parameters. -->
   <version>25.1</version>
  </plugin>
  <reportVersion>25.1 1129</reportVersion>
- <uniqueIdentifier>E27D4BC831FA000001A27B4DE523</uniqueIdentifier>
+ <uniqueIdentifier>E27D4BC831FA000001A27B7F9915</uniqueIdentifier>
 </EnsembleReport>

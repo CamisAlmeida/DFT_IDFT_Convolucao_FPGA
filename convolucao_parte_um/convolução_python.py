@@ -1,7 +1,7 @@
 
 # Referência: convolução de x (4 amostras) com o filtro fixo h
 h = [1, 2, 2, 1]
-x = [1, 2, 3, 4]
+x = [2, 6, 9, 5]
 
 y = []
 for n in range(7):            # 7 saídas de y[0] até y[6] pra emissão de 7 valores
