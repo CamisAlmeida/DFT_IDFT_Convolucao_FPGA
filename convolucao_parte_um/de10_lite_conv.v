@@ -1,68 +1,64 @@
+
 module de10_lite_conv (
     input  wire        MAX10_CLK1_50,
     input  wire [0:0]  KEY,
     output wire [9:0]  LEDR
 );
 
-    //reset sincronizado (KEY0 vale 0 quando pressionado)
-    reg key_meta, key_sync;
-    always @(posedge MAX10_CLK1_50) begin
-        key_meta <= KEY[0];
-        key_sync <= key_meta;
-    end
-    wire rst_n = key_sync;
+    wire jtag_chipselect;
+	 wire jtag_address;
+	 wire jtag_read_n;
+	 wire [31:0] jtag_readdata;
+	 wire jtag_write_n;
+	 wire [31:0] jtag_writedata;
+	 wire jtag_waitrequest;
 
-    // sistema com JTAG e PIOs
-    wire [31:0] data_word;     // palavra com as 4 amostras (vem do PC)
-    wire [1:0]  ctrl;          // bit 0 = load, bit 1 = start (vem do PC)
-    wire [31:0] res_a, res_b;  // resultados (vão para o PC)
-    wire [1:0]  status;        // bit 0 = busy, bit 1 = done (vai para o PC)
+	 wire busy;
+	 wire transaction_done;
+	 
+	 wire [3:0] debug_state;
+	 wire [1:0] debug_rx_count;
+	 wire debug_conv_busy;
+	 wire debug_conv_done;
 
-    conv_io u_io (
-        .clk_clk                               (MAX10_CLK1_50),
-        .reset_reset_n                         (rst_n),
-        .pio_data_external_connection_export   (data_word),
-        .pio_ctrl_external_connection_export   (ctrl),
-        .pio_resa_external_connection_export   (res_a),
-        .pio_resb_external_connection_export   (res_b),
-        .pio_status_external_connection_export (status)
-    );
+	 assign LEDR[3:0] = debug_state;
+	 assign LEDR[5:4] = debug_rx_count;
+	 assign LEDR[6] = debug_conv_busy;
+	 assign LEDR[7] = debug_conv_done;
+	 assign LEDR[9:8] = 2'b00;
 
-    // detecçao de borda: transforma o nível escrito pelo PC em pulso
-    reg load_d, start_d;
-    always @(posedge MAX10_CLK1_50) begin
-        if (!rst_n) begin
-            load_d  <= 1'b0;
-            start_d <= 1'b0;
-        end else begin
-            load_d  <= ctrl[0];
-            start_d <= ctrl[1];
-        end
-    end
-    wire load_pulse  = ctrl[0] & ~load_d;
-    wire start_pulse = ctrl[1] & ~start_d;
+	 jtag_system u_jtag_system (
+		 .clk_clk                 (MAX10_CLK1_50),
+		 .reset_reset_n           (KEY[0]),
 
-    // ---------- Convolutor ----------
-    wire busy, done;
-    wire signed [7:0] y0, y1, y2, y3, y4, y5, y6;
+		 .jtag_uart_0_chipselect  (jtag_chipselect),
+		 .jtag_uart_0_address     (jtag_address),
+		 .jtag_uart_0_read_n      (jtag_read_n),
+		 .jtag_uart_0_readdata    (jtag_readdata),
+	 	 .jtag_uart_0_write_n     (jtag_write_n),
+	 	 .jtag_uart_0_writedata   (jtag_writedata),
+	 	 .jtag_uart_0_waitrequest (jtag_waitrequest)
+	 );
 
-    convolucao_direta u_conv (
-        .clk     (MAX10_CLK1_50),
-        .rst_n   (rst_n),
-        .load    (load_pulse),
-        .data_in (data_word),
-        .start   (start_pulse),
-        .busy    (busy),
-        .done    (done),
-        .y0(y0), .y1(y1), .y2(y2), .y3(y3), .y4(y4), .y5(y5), .y6(y6)
-    );
+	 jtag_conv_controller u_controller (
+    .clk               (MAX10_CLK1_50),
+    .rst_n             (KEY[0]),
 
-    //Resultados e status de volta ao PC
-    assign res_a  = {y3, y2, y1, y0};
-    assign res_b  = {8'd0, y6, y5, y4};
-    assign status = {done, busy};
+    .jtag_chipselect   (jtag_chipselect),
+    .jtag_address      (jtag_address),
+    .jtag_read_n       (jtag_read_n),
+    .jtag_readdata     (jtag_readdata),
+    .jtag_write_n      (jtag_write_n),
+    .jtag_writedata    (jtag_writedata),
+    .jtag_waitrequest  (jtag_waitrequest),
 
-    // ---------- LEDs: 0 = busy, 1 = done 
-    assign LEDR = {8'd0, done, busy};
+    .busy              (busy),
+    .transaction_done  (transaction_done),
+
+    .debug_state       (debug_state),
+    .debug_rx_count    (debug_rx_count),
+    .debug_conv_busy   (debug_conv_busy),
+    .debug_conv_done   (debug_conv_done)
+);
 
 endmodule
